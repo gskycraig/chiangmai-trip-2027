@@ -97,6 +97,7 @@ a{color:inherit}
 .map svg{display:block;width:100%;height:auto}
 .map-cap{font-size:var(--s-1);color:var(--ink-soft);padding-top:.5rem;line-height:1.6}
 .map-cap i{display:inline-block;width:.6em;height:.6em;background:var(--ink);margin-right:.35em;vertical-align:.05em}
+.map-cap i.dia{transform:rotate(45deg);margin-left:.1em;margin-right:.45em}
 
 @media (min-width:900px){
   .hero-grid{grid-template-columns:var(--tung-w) minmax(0,1fr) minmax(0,430px);grid-template-areas:"tung text map" "tung flights map";column-gap:2.5rem;row-gap:1.5rem;padding-bottom:3.5rem}
@@ -606,6 +607,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
 .mm-bib{background:#b3202a}
 .mm-sel{background:#2f7a66}
 .lg.mm-gate,.leaflet-marker-icon.mm-gate{background:#1d2440;border:2px solid #fff;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.leaflet-marker-icon.mm-gate{box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .mm-me{fill:#1a73e8;fill-opacity:1;stroke:#fff;stroke-width:3}
 .mm-river{stroke:color-mix(in srgb,var(--moat) 60%,var(--paper));stroke-width:9;fill:none}
 .mm-moat{stroke:color-mix(in srgb,var(--moat) 75%,var(--paper));stroke-width:5;fill:var(--ground);fill-opacity:.6}
@@ -672,7 +674,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
       <p class="hero-thai" lang="th">เชียงใหม่</p>
       <p class="hero-dates"><span>2027 年 1 月 1 日（五）出發，</span><span>1 月 8 日（五）回台</span></p>
       <p class="hero-lede">涼季的清邁白天 28°C、清晨 15°C，幾乎不下雨。行程以古城為圓心：四天在城裡慢慢走，三天往郊外去，全程不排爬山，週六、週日兩個夜市都排進去了。</p>
-      <p class="hero-count" id="count">去回都搭華航直飛，七晚住同一間旅館。</p>
+      <p class="hero-count" id="count">去回都搭華航直飛。前三晚住塔佩門，後四晚住尼曼。</p>
       <p><button type="button" class="motion-btn" id="motion" aria-pressed="false">暫停動畫</button></p>
       <p class="sync-line" id="sync" hidden></p>
     </div>
@@ -710,7 +712,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
   <section class="band" id="glance">
     <div class="wrap">
       <h2 class="sec-title">八天一覽</h2>
-      <p class="sec-lede">點任何一天直接翻到那一頁，也可以用下方的上一頁、下一頁，或左右滑動。1/4 到 1/7 這四天可以整天換成別的行程，每一餐和每次按摩也都能換一家。<span class="local-note" data-shared="換過的內容會和所有打開這個網址的旅伴同步，按「全部恢復成原本的安排」也會重設所有人的。">換過的內容只存在這台裝置。</span>標了「需預約」的項目要在出發前訂好。</p>
+      <p class="sec-lede">點任何一天直接翻到那一頁，也可以用下方的上一頁、下一頁，或左右滑動。1/4 到 1/7 這四天可以整天換成別的行程，每一餐和每次按摩也都能換一家。<span class="local-note" data-shared="換過的內容會和所有打開這個網址的旅伴同步，按「全部恢復成原本的安排」也會重設所有人的。">換過的內容只存在這台裝置。</span>標了「需預約」的項目要在出發前訂好。住宿分兩段：1/1 到 1/4 住塔佩門旁的 Amora Tapae，1/4 到 1/8 住尼曼的 Cross Vibe Decem。</p>
       <div class="glance" id="glance-list"></div>
       <button type="button" class="reset" id="reset" hidden>全部恢復成原本的安排</button>
     </div>
@@ -721,14 +723,14 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
   <section class="band" id="michelin">
     <div class="wrap">
       <h2 class="sec-title">米其林推薦</h2>
-      <p class="sec-lede">《米其林指南》在清邁一共列了 54 家：1 家一星、20 家必比登推介、33 家入選餐廳。必比登給的是價錢實在的好味道，路邊攤也在榜上。54 家都放進了每一餐的「換一個」清單，這裡是完整名單，每一級由離塔佩門近的排到遠的。</p>
+      <p class="sec-lede">《米其林指南》在清邁一共列了 54 家：1 家一星、20 家必比登推介、33 家入選餐廳。必比登給的是價錢實在的好味道，路邊攤也在榜上。54 家都放進了每一餐的「換一個」清單，這裡是完整名單，每一級由離飯店近的排到遠的，兩間飯店的距離都列了。</p>
       <p class="sec-lede">地點、營業時間和訂位方式取自<a href="https://guide.michelin.com/tw/zh_TW/chiang-mai-region/chiang-mai/restaurants" target="_blank" rel="noopener">米其林官網</a>各店的頁面（2026 年 11 月 25 日查），距離是直線距離。小吃攤和麵店標「不用訂」是照店型判斷的。餐廳的照片有版權，沒有放進這一頁，點「米其林頁面」或「Google 地圖」可以看。</p>
       <div class="mmap-wrap" id="mmap-wrap">
         <div class="mmap-tools">
           <button type="button" class="chip-btn" data-mview="city" aria-pressed="true">市區</button>
           <button type="button" class="chip-btn" data-mview="all" aria-pressed="false">全部 54 家</button>
           <button type="button" class="chip-btn" id="mlocate">我的位置</button>
-          <span class="mmap-legend"><span><i class="lg mm-star"></i>一星</span><span><i class="lg mm-bib"></i>必比登</span><span><i class="lg mm-sel"></i>入選</span><span><i class="lg mm-gate"></i>塔佩門</span></span>
+          <span class="mmap-legend"><span><i class="lg mm-star"></i>一星</span><span><i class="lg mm-bib"></i>必比登</span><span><i class="lg mm-sel"></i>入選</span><span><i class="lg mm-gate"></i>飯店</span></span>
         </div>
         <div class="mmap" id="mmap" role="group" aria-label="米其林餐廳位置圖"></div>
         <p class="map-cap" id="mmap-note">點圓點看店名、營業時間和訂位方式。用手指或滑鼠拖動，按 ＋ － 縮放。</p>
@@ -752,6 +754,16 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
       <div class="todo" id="todo"></div>
 
       <div class="topics">
+        <div class="topic">
+          <h3>住宿</h3>
+          <ul>
+            <li>1/1 到 1/4，3 晚：Amora Tapae Hotel Chiang Mai，在塔佩門斜對面的護城河外側。<span class="sel">22 Chaiyapoom Rd, Chang Moi</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Amora%20Tapae%20Hotel%20Chiang%20Mai" target="_blank" rel="noopener">地圖</a></li>
+            <li>1/4 到 1/8，4 晚：Cross Vibe Chiang Mai Decem Hotel（舊名 X2 Vibe），在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘。<span class="sel">10/18 Moo 2, Super Highway Rd, Chang Phueak</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cross%20Vibe%20Chiang%20Mai%20Decem%20Hotel" target="_blank" rel="noopener">地圖</a></li>
+            <li>兩間都是 14:00 起入住、12:00 前退房。這是訂房網站上寫的時間，以訂房確認信為準。</li>
+            <li>1/4 換飯店。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。</li>
+            <li>訂房確認信存進手機，入境時可能抽查住宿紀錄。</li>
+          </ul>
+        </div>
         <div class="topic">
           <h3>可以先在 KKday、Klook 訂的</h3>
           <ul>
@@ -823,7 +835,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
         <table>
           <thead><tr><th>項目</th><th>每人（泰銖）</th><th>怎麼算的</th></tr></thead>
           <tbody>
-            <tr><td>住宿 7 晚</td><td class="amt">5,250–12,250</td><td class="why">中價位旅館每晚 1,500–3,500 銖，兩人分攤</td></tr>
+            <tr><td>住宿 7 晚</td><td class="amt">5,250–12,250</td><td class="why">估算值：每晚 1,500–3,500 銖，兩人分攤。實際金額看訂房確認信</td></tr>
             <tr><td>兩天包車</td><td class="amt">1,650–2,150</td><td class="why">南郊和湄林山區各一天，兩人分攤</td></tr>
             <tr><td>飛索與 ATV</td><td class="amt">4,000–5,800</td><td class="why">飛索套餐 2,000–3,500 銖，ATV 1 小時 2,000–2,300 銖</td></tr>
             <tr><td>大象保護區</td><td class="amt">2,500–3,500</td><td class="why">半日到全日方案</td></tr>
@@ -916,7 +928,8 @@ var THAI_DEFS=`<svg class="th-defs" width="0" height="0" aria-hidden="true" focu
 
 /* 地圖座標（示意，不照比例）。[x, y, 名稱, 標籤位置] */
 var P={
-  hotel:[274,198],
+  hotelA:[300,176],
+  hotelB:[136,104],
   airport:[150,326,'清邁機場','b','plane'],
   chediluang:[232,204,'柴迪隆寺','b','temple'],
   phrasingh:[200,190,'帕邢寺','t','temple'],
@@ -936,6 +949,29 @@ var P={
   nightsafari:[68,338,'夜間動物園','r','moon'],
   canyon:[120,364,'水上樂園','r','wave']
 };
+/* 住宿。key 對到上面的地圖座標，ll 是實際經緯度（OpenStreetMap）。1/4 早上從第一間退房，晚上住進第二間 */
+var HOTELS=[
+  {key:'hotelA',name:'Amora Tapae Hotel Chiang Mai',short:'Amora Tapae',dates:'1/1–1/4',nights:3,where:'在塔佩門斜對面的護城河外側',ll:[18.78937,98.99399],q:'Amora Tapae Hotel Chiang Mai'},
+  {key:'hotelB',name:'Cross Vibe Chiang Mai Decem Hotel',short:'Cross Vibe Decem',dates:'1/4–1/8',nights:4,where:'在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘',ll:[18.80473,98.96898],q:'Cross Vibe Chiang Mai Decem Hotel'}
+];
+var MOVE_DAY=3;
+function hotelAM(i){return HOTELS[i<=MOVE_DAY?0:1]}
+function hotelPM(i){return HOTELS[i<MOVE_DAY?0:1]}
+function hotelsOf(i){var a=hotelAM(i),b=hotelPM(i);return a===b?[a]:[a,b]}
+function stayNote(i){
+  var A=HOTELS[0],B=HOTELS[1],h=hotelPM(i);
+  if(i===0)return ['住宿','今晚起住 '+A.name+' 三晚，'+A.where+'。14:00 起可以入住，早到先寄行李。 '+gmap(A.q,'地圖')];
+  if(i===MOVE_DAY)return ['換飯店','早上從 '+A.short+' 退房，最晚 12:00。今晚起住 '+B.name+' 四晚，'+B.where+'，14:00 起可以入住。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。 '+gmap(B.q,'地圖')];
+  if(i===DAYS.length-1)return ['退房','從 '+B.short+' 退房，最晚 12:00。'];
+  return ['住宿',h.name+'，'+h.where+'。'+(i===MOVE_DAY-1?'明天早上退房換飯店，今晚先把行李收好。':'')+' '+gmap(h.q,'地圖')];
+}
+function hotelCap(i){
+  var hs=i===undefined?HOTELS:hotelsOf(i);
+  function mark(h){return '<i'+(h===HOTELS[1]?' class="dia"':'')+'></i>'}
+  if(i===undefined)return hs.map(function(h){return mark(h)+h.short+'（'+h.dates+'）'}).join('　');
+  if(hs.length>1)return mark(hs[0])+'早上退房的 '+hs[0].short+'　'+mark(hs[1])+'今晚入住的 '+hs[1].short+'。';
+  return mark(hs[0])+'飯店（'+hs[0].short+'）。';
+}
 var SEG={
   sunday:[290,190,202,190,'週日夜市',246,180,'middle'],
   wualai:[236,250,206,292,'週六夜市、銀廟',208,282,'end']
@@ -952,10 +988,10 @@ var BADGE={bib:'米其林必比登',star:'米其林一星',sel:'米其林入選'
 var POOLS={
  michelin:{},
  show:{
-  khantoke:['蘭納帝王餐晚餐秀','ขันโตก','在老清邁文化中心。席地坐在矮圓桌（khantoke）旁，吃一整盤泰北菜：燉豬肉咖哩、青辣椒醬、炸雞、糯米飯，吃完可以再加。邊吃邊看蘭納傳統舞蹈，有指甲舞、蠟燭舞、劍舞，最後是山地民族的表演。',['約 700–1,000 銖／人，依是否含接送','含接送的方案約 17:30 到旅館接','18:30 入場，19:15 開演，約 21:00 結束']],
+  khantoke:['蘭納帝王餐晚餐秀','ขันโตก','在老清邁文化中心。席地坐在矮圓桌（khantoke）旁，吃一整盤泰北菜：燉豬肉咖哩、青辣椒醬、炸雞、糯米飯，吃完可以再加。邊吃邊看蘭納傳統舞蹈，有指甲舞、蠟燭舞、劍舞，最後是山地民族的表演。',['約 700–1,000 銖／人，依是否含接送','含接送的方案約 17:30 到飯店接','18:30 入場，19:15 開演，約 21:00 結束']],
   cabaret:['清邁人妖歌舞秀','','觀光夜市裡 Anusarn 市場的 Chiang Mai Cabaret Show。一小時的華麗歌舞秀，票價含一杯飲料。先在夜市吃完晚餐再進場。',['約 350 銖／人','每晚約 21:30 開演','可以現場買票，旺季早一點去劃位']],
   miracle:['Miracle Cabaret 歌舞秀','','有冷氣的室內劇場，場地比夜市那一家大，在古城北邊的昌普區。',['票價和場次以訂票頁為準','從塔佩門搭 Grab 約 10 分鐘']],
-  thaiboxing:['泰拳比賽','มวยไทย','塔佩門旁的 Thapae Boxing Stadium，從旅館走路就到。一個晚上連打好幾場，有一般席、擂台邊和 VIP 包廂。',['一般席約 600 銖起','約 21:00 開打，全程約 3 小時']]
+  thaiboxing:['泰拳比賽','มวยไทย','塔佩門旁的 Thapae Boxing Stadium。住 Amora Tapae 的那三晚走路就到，換飯店以後搭 Grab 約 15 分鐘。一個晚上連打好幾場，有一般席、擂台邊和 VIP 包廂。',['一般席約 600 銖起','約 21:00 開打，全程約 3 小時']]
  },
  khaosoi:{
   khunyai:['Khao Soi Khun Yai','ข้าวซอยคุณยาย','古城北側的家庭小店，湯頭濃、價錢實在。只賣午餐，賣完就收。',['一碗約 60–80 銖','約 10:00–14:00，週日休']],
@@ -1069,12 +1105,15 @@ var MICH=[
 ];
 var PRICE_W=['','平價','中價位','高價位','最高價位'],RESV_W={o:'可線上訂位',p:'電話訂位',m:'一定要先訂位',w:'不用訂位，現場候位'},MI={};
 (function(){
-  /* 距離從塔佩門算起（直線），每一級由近到遠排 */
+  /* 距離是到兩間飯店的直線距離，每一級由離飯店近的排到遠的。
+     m.km 是離塔佩門的距離，只用來決定位置圖「市區」要框多大 */
   var G=[18.7877,98.9933],R=Math.PI/180,rank={star:0,bib:1,sel:2};
-  MICH.forEach(function(m){var x=(m[12]-G[1])*R*Math.cos((m[11]+G[0])/2*R),y=(m[11]-G[0])*R;m.km=Math.sqrt(x*x+y*y)*6371});
-  MICH.sort(function(a,b){return rank[a[3]]-rank[b[3]]||a.km-b.km});
+  function dist(m,c){var x=(m[12]-c[1])*R*Math.cos((m[11]+c[0])/2*R),y=(m[11]-c[0])*R;return Math.sqrt(x*x+y*y)*6371}
+  function kmW(v){return v<10?Math.round(v*10)/10:Math.round(v)}
+  MICH.forEach(function(m){m.km=dist(m,G);m.ka=dist(m,HOTELS[0].ll);m.kb=dist(m,HOTELS[1].ll);m.near=Math.min(m.ka,m.kb)});
+  MICH.sort(function(a,b){return rank[a[3]]-rank[b[3]]||a.near-b.near});
   MICH.forEach(function(m){
-    var km=m.km<10?Math.round(m.km*10)/10:Math.round(m.km),far='離塔佩門約 '+km+' 公里';
+    var far='離 Amora '+kmW(m.ka)+' 公里、Decem '+kmW(m.kb)+' 公里';
     MI[m[0]]={area:m[6],far:far,hours:m[7],resv:m[8],phone:m[9],cuisine:m[4],price:PRICE_W[m[5]],
       url:'https://guide.michelin.com/tw/zh_TW/chiang-mai-region/chiang-mai/restaurant/'+m[10]};
     POOLS.michelin[m[0]]=[m[1],m[2],m[13],
@@ -1153,7 +1192,7 @@ function gmap(q,text){
 }
 
 /* ── 每日行程。項目：[時間, 類別, 名稱, 泰文, 說明, [備註], [選項池], 預設選項] ── */
-var DINNER='回到古城後吃。',LUNCH=['michelin','northern','khaosoi'],DIN=['michelin','northern','street'];
+var DINNER='回飯店梳洗後再出門吃。',LUNCH=['michelin','northern','khaosoi'],DIN=['michelin','northern','street'];
 var PLANS={
 arrive:{title:'抵達，先把古城走一圈',range:'市區，步行',book:'',
  sum:'清晨的班機，上午就到。第一天不排遠的，把古城兩座大寺看完，晚上吃夜市。',
@@ -1163,21 +1202,21 @@ arrive:{title:'抵達，先把古城走一圈',range:'市區，步行',book:'',
   ['07:20','機','華航 CI851 起飛','','桃園直飛清邁，飛行約 4 小時 5 分。航廈以電子機票為準。',[]],
   ['10:25','機','抵達清邁機場','ท่าอากาศยานเชียงใหม่','當地時間比台灣慢 1 小時，手錶往回撥。入境時出示 TDAC 的 QR Code。',[]],
   ['11:30','車','進古城','','機場離古城只有 4 公里。出關後搭排班計程車或叫 Grab。',['約 150–200 銖／車','車程 15–20 分鐘']],
-  ['12:15','食','午餐','','先到旅館寄行李再去吃。泰北咖哩麵（khao soi）是椰奶咖哩湯配雞蛋麵，上面鋪一把炸麵。元旦小店可能休息，沒開就換別家。',[],['khaosoi','michelin'],'khunyai'],
+  ['12:15','食','午餐','','先到飯店寄行李再去吃。泰北咖哩麵（khao soi）是椰奶咖哩湯配雞蛋麵，上面鋪一把炸麵。元旦小店可能休息，沒開就換別家。',[],['khaosoi','michelin'],'khunyai'],
   ['14:00','歇','入住，補眠','','凌晨 4 點起床的一天，睡一小時再出門，下午會好走很多。',[]],
   ['15:30','寺','柴迪隆寺','วัดเจดีย์หลวง','15 世紀的大佛塔，1545 年地震震垮了上半截，殘塔仍有約 60 公尺高。元旦當天會有很多本地人來祈福。',['門票約 50 銖','停留 1 小時']],
   ['16:45','寺','帕邢寺','วัดพระสิงห์','古城裡地位最高的寺。萊康殿的金漆壁畫和木雕是蘭納風格的代表，傍晚的金塔最好看。',['門票約 50 銖','從柴迪隆寺步行 10 分鐘']],
   ['18:30','食','晚餐','','',[],DIN,'changphuak'],
   ['20:00','歇','按摩','','按完早點睡。',[],['massage'],'streetshop']
  ],
- notes:[['交通','除了機場進城，今天其他路程都能用走的。古城東西向走完大約 20 分鐘。'],['住宿','建議七晚都住塔佩門內側。週日夜市就在門口，一日遊的車也都到這一帶接人。']]},
+ notes:[['交通','除了機場進城，今天其他路程都能用走的。古城東西向走完大約 20 分鐘。']]},
 
 saturday:{title:'上午學做泰菜，傍晚逛週六夜市',range:'市區',book:'上午的體驗課',
  sum:'不上山，整天留在城裡。上午去上一堂課，下午按摩休息，傍晚逛只有週六才有的瓦萊路夜市。',
  map:{pts:['chiangman'],segs:['wualai'],route:['hotel','chiangman','hotel']},
  items:[
   ['09:00','學','上午的活動','','',[],['klass'],'cookingclass'],
-  ['13:30','歇','回旅館休息','','料理課會吃自己做的午餐。選了泰拳或藍染這類比較短的課，中午就在古城裡找一家吃。',[]],
+  ['13:30','歇','回飯店休息','','料理課會吃自己做的午餐。選了泰拳或藍染這類比較短的課，中午就在古城裡找一家吃。',[]],
   ['15:00','歇','按摩','','',[],['massage'],'lila'],
   ['16:30','寺','清曼寺','วัดเชียงมั่น','1296 年建城時蓋的第一座寺，全在平地上。後方的象塔由 15 隻石象托著。',['免費','停留 30 分鐘','從塔佩門步行 12 分鐘']],
   ['17:30','市','瓦萊路週六夜市','ถนนคนเดินวัวลาย','從清邁門往西南走的一條銀器老街，每週六封街。比週日夜市小，手工銀飾和本地小吃比較多。晚餐就在夜市裡邊走邊吃。',['約 17:00–22:00']],
@@ -1194,7 +1233,7 @@ suthep:{title:'清晨上素帖山，傍晚逛週六夜市',range:'山上 35 分�
   ['09:30','寺','帕拉寺','วัดผาลาด','下山途中的森林寺院，溪水從寺前的岩盤流過。遊客少，是這天最安靜的一站。',['免費','停留 45 分鐘']],
   ['11:00','食','午餐','','下山後直接到尼曼。',[],LUNCH,'tongtemtoh'],
   ['12:45','食','咖啡','','尼曼的店留到採買那天再逛，今天喝杯咖啡就回去。',[],['cafe'],'ristr8to'],
-  ['14:00','歇','回旅館休息','','早上起得早，睡個午覺再去夜市。',[]],
+  ['14:00','歇','回飯店休息','','早上起得早，睡個午覺再去夜市。',[]],
   ['17:30','市','瓦萊路週六夜市','ถนนคนเดินวัวลาย','從清邁門往西南走的一條銀器老街，每週六封街。比週日夜市小，手工銀飾和本地小吃比較多。晚餐就在夜市裡邊走邊吃。',['約 17:00–22:00']],
   ['19:00','寺','銀廟','วัดศรีสุพรรณ','整座戒堂包著手工敲花的銀片和鋁片，晚上會打燈。依寺方規定，女性不能進入戒堂內部，可以在外面看。',['門票約 50 銖','在夜市旁的巷子裡']]
  ],
@@ -1224,14 +1263,14 @@ southfun:{title:'皇家花園、水上樂園、夜間動物園',short:'花園、
   ['13:30','景','大峽谷水上樂園','แกรนด์แคนยอน','舊採石場積水成的湖，兩邊是紅土峭壁。湖面上有一整片充氣闖關設施，還有大滑水道、高空跳水台和獨木舟。1 月的水偏涼，下午太陽最大時下水剛好。',['門票約 700–1,000 銖／人','含救生衣','停留 2.5 小時']],
   ['16:15','歇','沖洗、換衣服','','園區有淋浴間和置物櫃。換好乾衣服再上車，晚上會涼。',[]],
   ['17:00','景','清邁夜間動物園','เชียงใหม่ไนท์ซาฟารี','傍晚先沿湖邊的平路步道看小型動物，晚餐在園內吃。天黑後搭開放式遊園車，分草食動物和肉食動物兩條路線，每條約 30 分鐘，長頸鹿會把頭伸到車邊。',['門票約 800–1,200 銖／人，依方案','晚上只有 15°C 左右，帶外套']],
-  ['21:00','車','回旅館','','大約 21:30 回到古城。',[]]
+  ['21:00','車','回飯店','','大約 21:30 回到飯店。',[]]
  ],
  notes:[['要帶','泳衣、毛巾、替換衣服、一件外套。水上樂園的充氣設施要穿救生衣，不會游泳也能玩。'],['時間','水上樂園有來源寫週三公休，排在其他天之前先確認。夜間動物園的遊園車班次以現場公告為準。']]},
 
 inthanon:{title:'茵他儂山，泰國最高點',short:'茵他儂山',range:'郊外，單程 2 小時',book:'包車',
  sum:'泰國最高的山，山頂比市區冷 15 度以上。整天包車，司機會照這個順序跑。',
  map:{pts:[],arrows:[['inthanon','茵他儂山　單程約 100 公里']],route:[]},
- trip:{name:'茵他儂山',dir:'往西南',km:100,hours:'2 小時',stops:[['古城',0,310],['瓦吉拉坦瀑布',75,750],['國王塔與王后塔',95,2150],['Kew Mae Pan 步道',96,2200],['山頂',100,2565,'2,565 公尺']]},
+ trip:{name:'茵他儂山',dir:'往西南',km:100,hours:'2 小時',stops:[['市區',0,310],['瓦吉拉坦瀑布',75,750],['國王塔與王后塔',95,2150],['Kew Mae Pan 步道',96,2200],['山頂',100,2565,'2,565 公尺']]},
  items:[
   ['07:00','車','包車出發','','往西南開，到山頂約 100 公里。入園時在收費站買票。',['包車約 3,000–3,500 銖／車','國家公園門票外國成人 300 銖','車程 2 小時']],
   ['09:15','景','山頂與安卡步道','ดอยอินทนนท์','海拔 2,565 公尺的泰國最高點立牌，旁邊是 15 分鐘的苔蘚林木棧道。1 月早上山頂常只有 5 到 10°C。',[]],
@@ -1240,60 +1279,60 @@ inthanon:{title:'茵他儂山，泰國最高點',short:'茵他儂山',range:'郊
   ['13:45','食','皇家計畫餐廳午餐','','山上農場自己養的虹鱒和高山蔬菜。',['兩人約 500 銖']],
   ['15:00','景','瓦吉拉坦瀑布','น้ำตกวชิรธาร','落差約 80 公尺，水氣會噴到觀景台上。下午有陽光時常看得到彩虹。',[]],
   ['16:00','車','回程','','大約 18:00 回到古城。',[]],
-  ['19:00','食','晚餐','','走了一天，在旅館附近簡單吃。',[],DIN,'cmgate']
+  ['19:00','食','晚餐','','走了一天，在飯店附近簡單吃。',[],DIN,'cmgate']
  ],
  notes:[['穿著','洋蔥式穿法。山頂要輕羽絨加防風外套，回到瀑布只要短袖。步道穿好走的運動鞋。'],['備案','不想包車可以參加一日團，每人約 1,300–1,800 銖。多數團不走 Kew Mae Pan 全程，報名前先問清楚。']]},
 
 elephant:{title:'上午看大象，晚上吃帝王餐看表演',short:'大象自然公園、市場、帝王餐晚餐秀',range:'郊外半日，單程 1.5 小時',book:'大象保護區和帝王餐晚餐秀',
  sum:'只排半日的郊外行程。下午回城逛本地人買菜的市場，晚上坐下來吃一頓泰北帝王餐，邊吃邊看蘭納傳統舞蹈。',
  map:{pts:['warorot'],route:['hotel','warorot','hotel']},
- trip:{name:'大象自然公園',dir:'往北',km:60,hours:'1.5 小時',stops:[['古城',0,310],['大象自然公園',60,420]]},
+ trip:{name:'大象自然公園',dir:'往北',km:60,hours:'1.5 小時',stops:[['市區',0,310],['大象自然公園',60,420]]},
  items:[
-  ['07:00','車','保護區的車到旅館接','','往北到湄登（Mae Taeng），約 60 公里。',['車程 1.5 小時']],
+  ['07:00','車','保護區的車到飯店接','','往北到湄登（Mae Taeng），約 60 公里。訂的時候接送地點填當天早上住的那一間，1/5 以後是 Cross Vibe Decem，並確認在接送範圍內。',['車程 1.5 小時']],
   ['08:30','景','大象自然公園','','Elephant Nature Park 收容從伐木場和表演場救出來的大象。這裡不騎乘、不表演，遊客在步道上看象群自己活動。',['半日約 2,500 銖／人起，含接送','旺季至少提前 4 週訂']],
-  ['13:30','歇','回到旅館休息','','實際接送時間依訂到的方案為準。',[]],
-  ['15:30','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市。伴手禮在這裡買最便宜。17:00 前回到旅館，等表演的車來接。',['約 18:00 收攤','從塔佩門步行 15 分鐘']],
+  ['13:30','歇','回到飯店休息','','實際接送時間依訂到的方案為準。',[]],
+  ['15:30','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市。伴手禮在這裡買最便宜。17:00 前回到飯店，等表演的車來接。',['約 18:00 收攤','從飯店搭 Grab 約 15 分鐘']],
   ['18:30','食','晚餐與表演','','不想看秀的話，這一格可以換成賓河邊的餐廳。',[],['show','river','michelin'],'khantoke'],
-  ['21:30','車','回旅館','','含接送的方案會送回旅館，自己去的話搭 Grab。',['Grab 約 100 銖']]
+  ['21:30','車','回飯店','','含接送的方案會送回飯店，自己去的話搭 Grab。',['Grab 約 100 銖']]
  ],
  notes:[['挑選','選保護區看三件事：不騎乘、不表演、不強迫大象下水陪遊客洗澡。'],['伴手禮','泰北香腸、炸豬皮這類豬肉製品不能帶回台灣，想吃就在當地吃完。龍眼乾、茶葉、香料包可以帶。']]},
 
 zipatv:{title:'湄林山區，叢林飛索與 ATV',short:'叢林飛索與 ATV',range:'郊外，單程 50 分鐘',book:'飛索、ATV 和包車',
  sum:'全程最動的一天。上午在山裡滑飛索、坐叢林滑車，下午騎 ATV 跑越野道。兩個場地在同一條山路上，傍晚就回到城裡。',
  map:{pts:[],arrows:[['maerim','湄林山區　單程約 35 公里']],route:[]},
- trip:{name:'湄林山區',dir:'往西北',km:35,hours:'50 分鐘',stops:[['古城',0,310],['X-Centre ATV',20,340],['叢林飛索',35,900]]},
+ trip:{name:'湄林山區',dir:'往西北',km:35,hours:'50 分鐘',stops:[['市區',0,310],['X-Centre ATV',20,340],['叢林飛索',35,900]]},
  items:[
   ['08:00','車','包車往湄林山區','แม่ริม','往北出城，再轉進 1096 號山路。兩個場地都在這條路上，包一台車最省事。',['包車約 1,500–2,000 銖／車','車程 50 分鐘']],
   ['09:00','景','叢林飛索與叢林滑車','โป่งแยง','在 Pongyang Jungle Coaster &amp; Zipline。先聽安全講解、穿好吊帶，再一站一站從樹冠之間滑過去。叢林滑車是沿著山坡鋪的軌道車，自己拉桿控制速度。',['套餐約 2,000–3,500 銖／人，依滑索站數而定','全程約 2.5–3 小時']],
   ['12:00','食','午餐','','部分套餐含午餐。沒含的話，場內和山路沿線都有餐廳。',[]],
   ['13:30','景','ATV 越野','','往回開 25 分鐘到 X-Centre。教練先帶著在練習場繞幾圈，再出場地跑山腳下的土路。不需要駕照，7 歲以上可以參加。',['1 小時約 2,000–2,300 銖／人','也有雙人共乘的車']],
   ['15:00','歇','沖洗、換衣服','','騎完全身是土，換上乾淨衣服再上車。',[]],
-  ['15:30','車','回程','','大約 16:15 回到旅館。',[]],
+  ['15:30','車','回程','','大約 16:15 回到飯店。',[]],
   ['19:00','食','晚餐','',DINNER,[],DIN,'nightbazaar'],
-  ['21:15','景','晚上的表演','','在夜市吃完走過去就到。白天玩累了也可以直接回旅館，這一格不用先訂。',[],['show'],'cabaret']
+  ['21:15','景','晚上的表演','','在夜市吃完走過去就到。白天玩累了也可以直接回飯店，這一格不用先訂。',[],['show'],'cabaret']
  ],
  notes:[['穿著','包鞋、長褲，帶一套替換衣服和毛巾。飛索不能穿拖鞋，手機要掛繩或放置物櫃。'],['限制','飛索通常有體重上限，孕婦和心臟、脊椎有狀況的人不能玩。訂之前先看業者的規定。'],['保險','旅平險對 ATV、飛索這類活動的理賠條件各家不同，出發前看一下保單條款。'],['加碼','X-Centre 同一個場地還有高空彈跳和卡丁車，想多玩可以現場加。']]},
 
-nimmanshop:{title:'尼曼逛街，把伴手禮買齊',short:'尼曼逛街採買',range:'市區，Grab 10 分鐘',book:'',
+nimmanshop:{title:'尼曼逛街，把伴手禮買齊',short:'尼曼逛街採買',range:'尼曼，從飯店走路',book:'',
  sum:'整天留給尼曼區。上午逛巷子裡的小店，下午進商場和超市把伴手禮買齊，晚上吃一頓好的。',
  map:{pts:['nimman'],route:['hotel','nimman','hotel']},
  items:[
-  ['09:30','食','早午餐','','睡晚一點再出門，搭 Grab 到尼曼。',[],['cafe'],'graph'],
+  ['09:30','食','早午餐','','睡晚一點再出門。Cross Vibe Decem 就在尼曼北邊，走路過去。',[],['cafe'],'graph'],
   ['10:30','市','尼曼巷子裡的小店','นิมมานเหมินท์','從 Soi 1 逛到 Soi 17。藍染衣服、手作皮件、設計師選物店都藏在巷子裡，上午人少好逛。',['店家大多 10 點到 11 點開門']],
   ['12:30','食','午餐','','',[],LUNCH,'ksnimman'],
   ['14:00','市','One Nimman','','尼曼路口的紅磚商場。這裡有 Monsoon Tea 的森林茶，樓上是本地設計師的小店，手工皂、香氛和陶器都集中在這裡。',['約 11:00–22:00']],
   ['15:30','市','Maya 百貨和超市','','過馬路就是 Maya。地下樓的 Rimping 超市買零食、果乾、咖哩麵調理包和龍眼蜜，樓上的藥妝店補青草膏和鼻通。',['同一家店當天買滿 2,000 銖可以辦退稅，帶護照']],
-  ['17:30','歇','按摩','','提著東西回旅館前先按一下，尼曼這一帶店很多。',[],['massage'],'fahlanna'],
+  ['17:30','歇','按摩','','提著東西回飯店前先按一下，尼曼這一帶店很多。',[],['massage'],'fahlanna'],
   ['19:30','食','晚餐','','',[],['michelin','northern','river','street'],'huenmuanjai']
  ],
- notes:[['清單','要買什麼先看下面的「必買伴手禮」，勾好再出門。'],['提袋','買多了不用硬撐，One Nimman 和 Maya 門口都叫得到 Grab，先送一趟回旅館。']]},
+ notes:[['清單','要買什麼先看下面的「必買伴手禮」，勾好再出門。'],['提袋','買多了不用硬撐。Cross Vibe Decem 離 Maya 走路 5 到 10 分鐘，先提回去放，再出來逛。']]},
 
 cooking:{title:'學一門手藝，逛古城北半邊',short:'體驗課與古城北半邊',range:'市區',book:'上午的體驗課',
  sum:'留在城裡的一天。上午上課，下午看古城北半邊的三座寺，晚上吃一頓好的。',
  map:{pts:['chiangman','threekings','lokmoli'],route:['hotel','chiangman','threekings','lokmoli','hotel']},
  items:[
   ['09:00','學','上午的活動','','',[],['klass'],'cookingclass'],
-  ['14:00','歇','回旅館休息','','',[]],
+  ['14:00','歇','回飯店休息','','',[]],
   ['16:00','寺','清曼寺','วัดเชียงมั่น','1296 年建城時蓋的第一座寺。後方的象塔由 15 隻石象托著。',['免費']],
   ['16:45','景','三王紀念像','อนุสาวรีย์สามกษัตริย์','建立清邁的明萊王和他的兩位盟友。這裡是古城的正中心，傍晚有本地人來獻花。',[]],
   ['17:15','寺','羅摩利寺','วัดโลกโมฬี','北護城河外的一座磚塔寺，塔身沒有貼金，是古城周邊最有古味的一座。',['免費','從三王像步行 12 分鐘']],
@@ -1305,13 +1344,13 @@ cooking:{title:'學一門手藝，逛古城北半邊',short:'體驗課與古城�
 monjam:{title:'夢占山與湄沙山谷',short:'夢占山、樹冠步道、瀑布',range:'郊外，單程 1 小時',book:'包車',
  sum:'湄林山區比較靜的玩法。走樹冠上的空中步道，上夢占山看梯田菜園，回程停瀑布。',
  map:{pts:[],arrows:[['maerim','夢占山　單程約 40 公里']],route:[]},
- trip:{name:'夢占山',dir:'往西北',km:40,hours:'1 小時',stops:[['古城',0,310],['湄沙瀑布',22,450],['皇后植物園',27,750],['夢占山',40,1350,'約 1,350 公尺']]},
+ trip:{name:'夢占山',dir:'往西北',km:40,hours:'1 小時',stops:[['市區',0,310],['湄沙瀑布',22,450],['皇后植物園',27,750],['夢占山',40,1350,'約 1,350 公尺']]},
  items:[
   ['08:30','車','包車往湄林山區','แม่ริม','',['包車約 1,800–2,200 銖／車','車程 50 分鐘']],
   ['09:20','景','詩麗吉皇后植物園','สวนพฤกษศาสตร์สมเด็จพระนางเจ้าสิริกิติ์','重點是離地 20 多公尺的樹冠步道，全長約 400 公尺，其中幾段是玻璃地板。山坡上還有一整排溫室。',['門票約 100 銖','停留 1.5 小時']],
   ['11:15','景','夢占山','ม่อนแจ่ม','海拔約 1,350 公尺的苗族村落。山脊兩側是梯田菜園和花田，天氣好時看得到一層層的山。午餐在山上的景觀餐廳吃。',['車程 30 分鐘','山上比市區冷，帶外套']],
   ['13:45','景','湄沙瀑布','น้ำตกแม่สา','沿著步道一共十層，走到第五、六層就夠了。樹蔭多，適合下午。',['門票約 100 銖','停留 1 小時']],
-  ['15:15','車','回程','','大約 16:00 回到旅館。',[]],
+  ['15:15','車','回程','','大約 16:00 回到飯店。',[]],
   ['19:00','食','晚餐','',DINNER,[],DIN,'huenmuanjai']
  ],
  notes:[['順路','同一條山路上還有蘭花園和幾家景觀咖啡館，時間夠可以請司機多停一站。']]},
@@ -1319,13 +1358,13 @@ monjam:{title:'夢占山與湄沙山谷',short:'夢占山、樹冠步道、瀑�
 buatong:{title:'黏黏瀑布與班顛寺',short:'黏黏瀑布、班顛寺',range:'郊外，單程 1.5 小時',book:'包車',
  sum:'赤腳直接從瀑布底下往上爬。石灰質的岩面粗糙不滑，是清邁才有的玩法。回程看一座藍瓦大寺。',
  map:{pts:[],arrows:[['north','黏黏瀑布　單程約 60 公里']],route:[]},
- trip:{name:'黏黏瀑布',dir:'往北',km:60,hours:'1.5 小時',stops:[['古城',0,310],['班顛寺',45,400],['黏黏瀑布',60,500]]},
+ trip:{name:'黏黏瀑布',dir:'往北',km:60,hours:'1.5 小時',stops:[['市區',0,310],['班顛寺',45,400],['黏黏瀑布',60,500]]},
  items:[
   ['08:30','車','包車出發','','',['包車約 2,000–2,500 銖／車','車程 1.5 小時']],
   ['10:00','景','黏黏瀑布','น้ำตกบัวตอง','泉水裡的石灰質在岩石上結成一層粗糙的白色表面，腳踩上去有抓地力。從最下層拉著繩子一路爬回上面，全程泡在水裡。',['免費','停留 2 小時']],
   ['12:15','食','午餐','','瀑布入口有幾家賣烤雞和青木瓜沙拉的小店，本地人會買了在樹下野餐。',['兩人約 200–300 銖']],
   ['14:00','寺','班顛寺','วัดบ้านเด่น','湄登的一座大寺。十幾座殿堂全蓋著藍色琉璃瓦，還有一排代表十二生肖的佛塔，可以找自己生肖的那一座拜。',['免費','從瀑布車程 45 分鐘']],
-  ['15:15','車','回程','','大約 16:15 回到旅館。',[]],
+  ['15:15','車','回程','','大約 16:15 回到飯店。',[]],
   ['19:00','食','晚餐','',DINNER,[],DIN,'changphuak']
  ],
  notes:[['穿著','穿泳衣或快乾衣褲，赤腳或穿溯溪鞋，帶換洗衣物和毛巾。1 月水溫偏涼，上岸馬上擦乾。']]},
@@ -1333,14 +1372,14 @@ buatong:{title:'黏黏瀑布與班顛寺',short:'黏黏瀑布、班顛寺',range
 chiangdao:{title:'清道，洞穴與山腳溫泉',short:'清道洞穴、懸崖寺、溫泉',range:'郊外，單程 1.5 小時',book:'包車',
  sum:'往北 75 公里，到泰國第三高峰清道山的山腳。進鐘乳石洞、爬 510 級階梯上森林裡的寺，最後泡溪邊溫泉。',
  map:{pts:[],arrows:[['north','清道　單程約 75 公里']],route:[]},
- trip:{name:'清道',dir:'往北',km:75,hours:'1.5 小時',stops:[['古城',0,310],['清道洞',72,450],['帕邦洞寺',75,600]]},
+ trip:{name:'清道',dir:'往北',km:75,hours:'1.5 小時',stops:[['市區',0,310],['清道洞',72,450],['帕邦洞寺',75,600]]},
  items:[
   ['08:00','車','包車出發','','',['包車約 2,500–3,000 銖／車','車程 1.5 小時']],
   ['09:30','景','清道洞','ถ้ำเชียงดาว','清道山底下的鐘乳石洞。前段有燈光和佛像，可以自己走。想進沒有燈的深處，要在洞口請提油燈的嚮導帶。',['門票約 40 銖','油燈嚮導約 200 銖／組','停留 1 小時']],
   ['11:00','寺','帕邦洞寺','วัดถ้ำผาปล่อง','從洞穴再開 5 分鐘。穿過森林爬 510 級階梯，沿路掛著佛語牌，盡頭是嵌在崖壁裡的佛殿。',['免費','來回約 1 小時']],
   ['12:30','食','午餐','','在山腳的民宿餐廳吃，例如 Chiang Dao Nest。',['兩人約 500–800 銖']],
   ['14:00','景','清道溫泉','บ่อน้ำร้อนเชียงดาว','溪邊一排水泥浴池，溫泉水接管直接流進來，旁邊就是冷溪。村民自己蓋的，設備很簡單。',['帶泳衣和毛巾','停留 45 分鐘']],
-  ['15:00','車','回程','','大約 16:30 回到旅館。',[]],
+  ['15:00','車','回程','','大約 16:30 回到飯店。',[]],
   ['19:00','食','晚餐','',DINNER,[],DIN,'nightbazaar']
  ],
  notes:[['體力','階梯全程在樹蔭下，但坡度陡。膝蓋不好的人可以只看洞穴。']]},
@@ -1350,7 +1389,7 @@ slow:{title:'不出城，睡飽、按摩、喝咖啡',short:'不出城的慢日�
  map:{pts:['suandok','nimman'],route:['hotel','suandok','nimman','hotel']},
  items:[
   ['09:30','食','早午餐','','睡到自然醒再出門。',[],['cafe'],'fernforest'],
-  ['11:00','寺','松達寺','วัดสวนดอก','古城西門外 1 公里。一大片白色的塔是歷代蘭納王室的骨灰塔，後面的背景就是素帖山。',['免費','從旅館搭 Grab 10 分鐘']],
+  ['11:00','寺','松達寺','วัดสวนดอก','古城西門外 1 公里。一大片白色的塔是歷代蘭納王室的骨灰塔，後面的背景就是素帖山。',['免費','從飯店搭 Grab 10 分鐘']],
   ['12:30','食','午餐','','',[],LUNCH,'maesai'],
   ['14:00','歇','按摩','','下午整段留在這裡，挑一個 2 小時以上的套裝。',[],['massage'],'oasis'],
   ['17:30','市','One Nimman 傍晚散步','','尼曼路口的紅磚商場。傍晚廣場上常有市集和現場音樂。',[]],
@@ -1362,8 +1401,8 @@ depart:{title:'回程',range:'機場',book:'',
  sum:'11:25 的班機，上午沒有時間再排景點。吃完早餐就去機場。',
  map:{pts:['airport'],route:['hotel','airport']},
  items:[
-  ['07:00','食','早餐、退房','','塔佩門外早上有粥和豆漿油條的攤子。',[]],
-  ['08:30','車','往清邁機場','','8:50 前到，離起飛還有 2.5 小時，夠排隊託運和過安檢。',['Grab 約 150 銖','車程 15–20 分鐘']],
+  ['07:00','食','早餐、退房','','訂房有含早餐就在飯店吃，沒有的話到 Maya 一帶找。吃完回房拿行李退房。',[]],
+  ['08:30','車','往清邁機場','','從 Cross Vibe Decem 到機場約 6 公里。週五早上會遇到上班車潮，抓 30 分鐘。9 點前到，離起飛還有 2 個多小時，夠排隊託運和過安檢。',['Grab 約 150–200 銖','車程 20–30 分鐘']],
   ['11:25','機','華航 CI852 起飛','','直飛桃園，飛行約 3 小時 25 分。',[]],
   ['15:50','機','抵達桃園機場','','台灣時間。行李裡如果還有肉類製品，在入境檢查前丟進檢疫棄置箱，不會受罰。',[]]
  ],
@@ -1406,7 +1445,9 @@ var DAYS=[
  {date:'1/1',wd:'五',plan:'arrive'},
  {date:'1/2',wd:'六',plan:'saturday'},
  {date:'1/3',wd:'日',plan:'weekend'},
- {date:'1/4',wd:'一',plan:'southfun',free:true},
+ {date:'1/4',wd:'一',plan:'southfun',free:true,head:[
+   ['早上','車','退房，換飯店','','12:00 前從 Amora Tapae 退房。排包車的行程，行李直接放車上，晚上送到 Cross Vibe Decem 再辦入住。有專車來接或留在市區的行程，行李先寄在 Amora 櫃檯，下午回來拿了再搭 Grab 過去，14:00 以後可以進房。',['兩間直線相距約 3 公里','Grab 約 80–120 銖，15 分鐘']]
+ ]},
  {date:'1/5',wd:'二',plan:'elephant',free:true},
  {date:'1/6',wd:'三',plan:'zipatv',free:true},
  {date:'1/7',wd:'四',plan:'nimmanshop',free:true,extra:['行李','今晚把行李收好。醬料、精油這類液體放託運，行動電源放隨身。']},
@@ -1480,10 +1521,12 @@ function baseMap(id){
     +'<path class="m-gate" d="M290 184v12M170 184v12M224 130h12M230 250h12"/>'
     +'<g class="m-towers"><rect x="165.5" y="125.5" width="9" height="9"/><rect x="285.5" y="125.5" width="9" height="9"/><rect x="165.5" y="245.5" width="9" height="9"/><rect x="285.5" y="245.5" width="9" height="9"/></g>';
 }
-function mapSVG(m,alt){
+/* day 是 DAYS 的索引，決定畫哪一間飯店；不給就兩間都畫。路線裡的 'hotel' 起點是早上那間，其餘是晚上那間 */
+function mapSVG(m,alt,day){
   var id='m'+(++MAP_SERIAL),s='<svg viewBox="0 0 440 380" role="img" aria-label="'+alt+'">'+baseMap(id),labels='';
+  var hs=(m.overview||day===undefined)?HOTELS:hotelsOf(day);
   if(m.overview){
-    Object.keys(P).forEach(function(k){if(k!=='hotel')s+=icon(P[k][4],P[k][0],P[k][1],false)});
+    Object.keys(P).forEach(function(k){if(P[k][4])s+=icon(P[k][4],P[k][0],P[k][1],false)});
     Object.keys(ARROW).forEach(function(k){var a=arrow(k,'',false);s+=a[0];labels+=a[1]});
     labels+='<text class="m-region" x="230" y="238" text-anchor="middle">古城</text>'
           +'<text class="m-region" x="112" y="112" text-anchor="middle">尼曼</text>'
@@ -1493,7 +1536,7 @@ function mapSVG(m,alt){
           +'<text x="300" y="195" text-anchor="start">塔佩門</text>';
   }else{
     if(m.route&&m.route.length>1){
-      s+='<polyline class="m-route" points="'+m.route.map(function(k){return P[k][0]+','+P[k][1]}).join(' ')+'"/>';
+      s+='<polyline class="m-route" points="'+m.route.map(function(k,j){if(k==='hotel')k=(j===0?hs[0]:hs[hs.length-1]).key;return P[k][0]+','+P[k][1]}).join(' ')+'"/>';
     }
     (m.segs||[]).forEach(function(k){var g=SEG[k];
       s+='<line class="m-seg" x1="'+g[0]+'" y1="'+g[1]+'" x2="'+g[2]+'" y2="'+g[3]+'"/>';
@@ -1503,7 +1546,8 @@ function mapSVG(m,alt){
       s+=icon(p[4],p[0],p[1],true,i);
       labels+=label(p[0],p[1],p[2],p[3]);});
   }
-  s+='<rect class="m-hotel" x="'+(P.hotel[0]-5)+'" y="'+(P.hotel[1]-5)+'" width="10" height="10"/>';
+  hs.forEach(function(h){var q=P[h.key];
+    s+='<rect class="m-hotel" x="'+(q[0]-5)+'" y="'+(q[1]-5)+'" width="10" height="10"'+(h===HOTELS[1]?' transform="rotate(45 '+q[0]+' '+q[1]+')"':'')+'/>';});
   s+='<g class="m-north"><path d="M424 344l-4 8h8z"/><line x1="424" y1="352" x2="424" y2="362"/></g>';
   labels+='<text class="m-north-t" x="424" y="376" text-anchor="middle">北</text>';
   return s+labels+'</svg>';
@@ -1652,12 +1696,12 @@ function dayHTML(i){
       +FREE.map(function(fk){return '<option value="'+fk+'"'+(fk===k?' selected':'')+'>'+PLANS[fk].short+(used[fk]?'（現在排在 '+used[fk]+'，選了會互換）':'')+'</option>'}).join('')
       +'</select></p>';
   }
-  var notes=p.notes.concat(d.extra?[d.extra]:[]).map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
+  var notes=p.notes.concat([stayNote(i)],d.extra?[d.extra]:[]).map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
   /* 手機上地圖排在行程後面（桌機用左半邊的背景地圖，這塊不顯示） */
   var hasPts=(p.map.pts||[]).length>0,alt=d.date+' '+p.title;
   var inmap='<div class="day-inmap"><p class="inmap-title">今天的路線</p><div class="map">'
-    +(p.trip?tripSVG(p.trip,alt+'，路線剖面示意圖'):'')+(hasPts||!p.trip?mapSVG(p.map,alt+'，位置示意圖'):'')+'</div>'
-    +'<p class="map-cap">'+(p.trip?'路線剖面是示意，距離和海拔都是概略值。':'')+(hasPts||!p.trip?'<i></i>旅館。圓圈是今天的停留點，虛線是大致的移動順序。':'')+'</p></div>';
+    +(p.trip?tripSVG(p.trip,alt+'，路線剖面示意圖'):'')+(hasPts||!p.trip?mapSVG(p.map,alt+'，位置示意圖',i):'')+'</div>'
+    +'<p class="map-cap">'+(p.trip?'路線剖面是示意，距離和海拔都是概略值。':'')+(hasPts||!p.trip?hotelCap(i)+'圓圈是今天的停留點，虛線是大致的移動順序。':'')+'</p></div>';
   return '<div class="wrap"><div class="panel">'+frame(
      '<header class="day-head"><p class="day-date"><span class="num">'+d.date+'</span><span>週'+d.wd+'，第 '+n+' 天</span>'
     +(bkk==='2027-01-0'+n?'<span class="today">今天</span>':'')+(d.free&&k!==d.plan?'<span class="changed">已換</span>':'')+'</p>'
@@ -1665,7 +1709,8 @@ function dayHTML(i){
     +(p.book?'<p class="day-book"><span class="need">需預約</span>'+p.book+'</p>':'')+pick+'</header>'
     +'<p class="tl-tools"><button type="button" class="text-btn" data-expand>全部收合</button></p>'
     +'<table class="ttable"><thead><tr><th scope="col">時間</th><th scope="col">類別</th><th scope="col">行程</th><th scope="col" class="c-cost">花費</th></tr></thead>'
-    +'<tbody>'+p.items.map(function(it,idx){return itemHTML(k,idx,it)}).join('')+'</tbody></table>'
+    +'<tbody>'+(d.head||[]).map(function(it,idx){return itemHTML('day'+i,'h'+idx,it)}).join('')
+    +p.items.map(function(it,idx){return itemHTML(k,idx,it)}).join('')+'</tbody></table>'
     +'<table class="ntable"><caption>這天要注意</caption><tbody>'+notes+'</tbody></table>'+inmap
   )+'</div></div>';
 }
@@ -1687,7 +1732,7 @@ function renderTodo(){
     (k==='elephant'?early:later).push(['bk_'+k,k==='elephant'?'12 月 4 日前':'12 月 18 日前','訂 '+d.date+' 的'+p.book]);});
   var rows=[
     ['t1','現在','訂華航 CI851、CI852 機票。元旦連假座位少、票價高'],
-    ['t2','現在','訂塔佩門一帶的旅館 7 晚（1/1 入住，1/8 退房）']
+    ['t2','現在','訂飯店：1/1–1/4 Amora Tapae，1/4–1/8 Cross Vibe Chiang Mai Decem']
   ].concat(early,later,[
     ['t5','12 月 25 日前','買 eSIM、換泰銖、保旅平險'],
     ['t6','12 月 25 日前','預約 1/1 清晨往桃園機場的接送'],
@@ -1733,17 +1778,17 @@ function renderBg(){
   if(pg.id==='cover'){
     h='';
   }else if(pg.day===undefined){
-    h=mapSVG({overview:true},'')+'<p class="map-cap">位置示意圖，沒有照比例畫。<i></i>建議住宿：塔佩門內側</p>';
+    h=mapSVG({overview:true},'')+'<p class="map-cap">位置示意圖，沒有照比例畫。'+hotelCap()+'</p>';
   }else{
     var p=PLANS[planOf(pg.day)],narrow=window.matchMedia&&window.matchMedia('(max-width:899px)').matches;
     if(narrow){
       /* 手機：背景只放一張淡淡的地圖，看得清楚的那張排在行程後面 */
-      h+=mapSVG((p.map.pts||[]).length||!p.trip?p.map:{overview:true},'');
+      h+=mapSVG((p.map.pts||[]).length||!p.trip?p.map:{overview:true},'',pg.day);
     }else{
       if(p.trip)h+=tripSVG(p.trip,'');
-      if(!p.trip||p.map.pts.length)h+=mapSVG(p.map,'');
+      if(!p.trip||p.map.pts.length)h+=mapSVG(p.map,'',pg.day);
     }
-    h+='<p class="map-cap">'+(p.trip?'路線剖面是示意，距離和海拔都是概略值。':'<i></i>旅館。圓圈是今天的停留點，虛線是大致的移動順序。')+'</p>';
+    h+='<p class="map-cap">'+(p.trip?'路線剖面是示意，距離和海拔都是概略值。':hotelCap(pg.day)+'圓圈是今天的停留點，虛線是大致的移動順序。')+'</p>';
   }
   bg.innerHTML=h;
 }
@@ -1787,7 +1832,7 @@ function mpopHTML(k){
 }
 function michView(v){
   if(!mmap)return;
-  var pts=MICH.filter(function(m){return v==='all'||m.km<3.2}).map(function(m){return [m[11],m[12]]});
+  var pts=MICH.filter(function(m){return v==='all'||m.km<3.2}).map(function(m){return [m[11],m[12]]}).concat(HOTELS.map(function(h){return h.ll}));
   mmap.closePopup();
   mmap.fitBounds(pts,{padding:[22,22]});
   document.querySelectorAll('[data-mview]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mview')===v)});
@@ -1809,7 +1854,10 @@ function buildMichMap(){
     note.textContent='街道底圖載入不了，現在只畫出護城河和賓河的示意線。圓點之間的相對位置是照實際座標排的。';
   });
   tiles.addTo(mmap);
-  L.marker(GATE_LL,{icon:L.divIcon({className:'mm-gate',iconSize:[14,14]}),keyboard:false,zIndexOffset:900}).addTo(mmap).bindTooltip('塔佩門，住宿在這附近');
+  HOTELS.forEach(function(h){
+    L.marker(h.ll,{icon:L.divIcon({className:'mm-gate',iconSize:[20,20],html:'住'}),title:h.name,alt:h.name,zIndexOffset:900}).addTo(mmap)
+      .bindPopup('<b class="mp-name">'+h.name+'</b><span class="mp-line">'+h.dates+'，'+h.nights+' 晚</span><span class="mp-line">'+h.where.replace(/^在/,'')+'</span><span class="mp-links">'+gmap(h.q,'Google 地圖')+'</span>',{maxWidth:250,minWidth:180});
+  });
   MICH.forEach(function(m){
     var star=m[3]==='star',mk=L.marker([m[11],m[12]],{icon:L.divIcon({className:'mm mm-'+m[3],iconSize:star?[24,24]:[18,18],html:star?'★':''}),
       title:m[1],alt:m[1],zIndexOffset:star?600:m[3]==='bib'?300:0}).addTo(mmap);
@@ -1929,7 +1977,7 @@ $('todo').addEventListener('change',function(e){
 
 /* ── 倒數 ── */
 var left=Math.ceil((Date.UTC(2027,0,1)-8*3600e3-Date.now())/864e5),count=$('count');
-if(left>0){count.innerHTML='距離出發還有<b>'+left+'</b>天。去回都搭華航直飛，七晚住同一間旅館。'}
+if(left>0){count.innerHTML='距離出發還有<b>'+left+'</b>天。去回都搭華航直飛。前三晚住塔佩門，後四晚住尼曼。'}
 else if(bkk>='2027-01-01'&&bkk<='2027-01-08'){count.innerHTML='今天是第<b>'+Number(bkk.slice(8))+'</b>天。'}
 
 /* ── 背景的天燈與動畫開關 ── */
