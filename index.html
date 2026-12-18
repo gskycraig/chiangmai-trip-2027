@@ -757,8 +757,8 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
         <div class="topic">
           <h3>住宿</h3>
           <ul>
-            <li>1/1 到 1/4，3 晚：Amora Tapae Hotel Chiang Mai，在塔佩門斜對面的護城河外側。<span class="sel">22 Chaiyapoom Rd, Chang Moi</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Amora%20Tapae%20Hotel%20Chiang%20Mai" target="_blank" rel="noopener">地圖</a></li>
-            <li>1/4 到 1/8，4 晚：Cross Vibe Chiang Mai Decem Hotel（舊名 X2 Vibe），在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘。<span class="sel">10/18 Moo 2, Super Highway Rd, Chang Phueak</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cross%20Vibe%20Chiang%20Mai%20Decem%20Hotel" target="_blank" rel="noopener">地圖</a></li>
+            <li>1/1 到 1/4，3 晚：Amora Tapae Hotel Chiang Mai，在塔佩門斜對面的護城河外側。不含早餐。<span class="sel">22 Chaiyapoom Rd, Chang Moi</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Amora%20Tapae%20Hotel%20Chiang%20Mai" target="_blank" rel="noopener">地圖</a></li>
+            <li>1/4 到 1/8，4 晚：Cross Vibe Chiang Mai Decem Hotel（舊名 X2 Vibe），在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘。含早餐。<span class="sel">10/18 Moo 2, Super Highway Rd, Chang Phueak</span> <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cross%20Vibe%20Chiang%20Mai%20Decem%20Hotel" target="_blank" rel="noopener">地圖</a></li>
             <li>兩間都是 14:00 起入住、12:00 前退房。這是訂房網站上寫的時間，以訂房確認信為準。</li>
             <li>1/4 換飯店。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。</li>
             <li>訂房確認信存進手機，入境時可能抽查住宿紀錄。</li>
@@ -951,8 +951,8 @@ var P={
 };
 /* 住宿。key 對到上面的地圖座標，ll 是實際經緯度（OpenStreetMap）。1/4 早上從第一間退房，晚上住進第二間 */
 var HOTELS=[
-  {key:'hotelA',name:'Amora Tapae Hotel Chiang Mai',short:'Amora Tapae',dates:'1/1–1/4',nights:3,where:'在塔佩門斜對面的護城河外側',ll:[18.78937,98.99399],q:'Amora Tapae Hotel Chiang Mai'},
-  {key:'hotelB',name:'Cross Vibe Chiang Mai Decem Hotel',short:'Cross Vibe Decem',dates:'1/4–1/8',nights:4,where:'在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘',ll:[18.80473,98.96898],q:'Cross Vibe Chiang Mai Decem Hotel'}
+  {key:'hotelA',name:'Amora Tapae Hotel Chiang Mai',short:'Amora Tapae',dates:'1/1–1/4',nights:3,where:'在塔佩門斜對面的護城河外側',bf:false,ll:[18.78937,98.99399],q:'Amora Tapae Hotel Chiang Mai'},
+  {key:'hotelB',name:'Cross Vibe Chiang Mai Decem Hotel',short:'Cross Vibe Decem',dates:'1/4–1/8',nights:4,where:'在尼曼北邊，到 Maya 百貨走路 5 到 10 分鐘',bf:true,ll:[18.80473,98.96898],q:'Cross Vibe Chiang Mai Decem Hotel'}
 ];
 var MOVE_DAY=3;
 function hotelAM(i){return HOTELS[i<=MOVE_DAY?0:1]}
@@ -960,10 +960,11 @@ function hotelPM(i){return HOTELS[i<MOVE_DAY?0:1]}
 function hotelsOf(i){var a=hotelAM(i),b=hotelPM(i);return a===b?[a]:[a,b]}
 function stayNote(i){
   var A=HOTELS[0],B=HOTELS[1],h=hotelPM(i);
-  if(i===0)return ['住宿','今晚起住 '+A.name+' 三晚，'+A.where+'。14:00 起可以入住，早到先寄行李。 '+gmap(A.q,'地圖')];
-  if(i===MOVE_DAY)return ['換飯店','早上從 '+A.short+' 退房，最晚 12:00。今晚起住 '+B.name+' 四晚，'+B.where+'，14:00 起可以入住。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。 '+gmap(B.q,'地圖')];
-  if(i===DAYS.length-1)return ['退房','從 '+B.short+' 退房，最晚 12:00。'];
-  return ['住宿',h.name+'，'+h.where+'。'+(i===MOVE_DAY-1?'明天早上退房換飯店，今晚先把行李收好。':'')+' '+gmap(h.q,'地圖')];
+  function bf(x){return x.bf?'訂房含早餐。':'訂房不含早餐，早上在塔佩門一帶找吃的。'}
+  if(i===0)return ['住宿','今晚起住 '+A.name+' 三晚，'+A.where+'。14:00 起可以入住，早到先寄行李。'+bf(A)+' '+gmap(A.q,'地圖')];
+  if(i===MOVE_DAY)return ['換飯店','早上從 '+A.short+' 退房，最晚 12:00。今晚起住 '+B.name+' 四晚，'+B.where+'，14:00 起可以入住。訂房含早餐，明天早上開始吃。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。 '+gmap(B.q,'地圖')];
+  if(i===DAYS.length-1)return ['退房','早餐在飯店吃。從 '+B.short+' 退房，最晚 12:00。'];
+  return ['住宿',h.name+'，'+h.where+'。'+bf(h)+(i===MOVE_DAY-1?'明天早上退房換飯店，今晚先把行李收好。':'')+' '+gmap(h.q,'地圖')];
 }
 function hotelCap(i){
   var hs=i===undefined?HOTELS:hotelsOf(i);
@@ -1288,7 +1289,7 @@ elephant:{title:'上午看大象，晚上吃帝王餐看表演',short:'大象自
  map:{pts:['warorot'],route:['hotel','warorot','hotel']},
  trip:{name:'大象自然公園',dir:'往北',km:60,hours:'1.5 小時',stops:[['市區',0,310],['大象自然公園',60,420]]},
  items:[
-  ['07:00','車','保護區的車到飯店接','','往北到湄登（Mae Taeng），約 60 公里。訂的時候接送地點填當天早上住的那一間，1/5 以後是 Cross Vibe Decem，並確認在接送範圍內。',['車程 1.5 小時']],
+  ['07:00','車','保護區的車到飯店接','','往北到湄登（Mae Taeng），約 60 公里。訂的時候接送地點填當天早上住的那一間，1/5 以後是 Cross Vibe Decem，並確認在接送範圍內。這天出門早，前一晚先問櫃檯早餐幾點開始供應。',['車程 1.5 小時']],
   ['08:30','景','大象自然公園','','Elephant Nature Park 收容從伐木場和表演場救出來的大象。這裡不騎乘、不表演，遊客在步道上看象群自己活動。',['半日約 2,500 銖／人起，含接送','旺季至少提前 4 週訂']],
   ['13:30','歇','回到飯店休息','','實際接送時間依訂到的方案為準。',[]],
   ['15:30','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市。伴手禮在這裡買最便宜。17:00 前回到飯店，等表演的車來接。',['約 18:00 收攤','從飯店搭 Grab 約 15 分鐘']],
@@ -1317,7 +1318,7 @@ nimmanshop:{title:'尼曼逛街，把伴手禮買齊',short:'尼曼逛街採買'
  sum:'整天留給尼曼區。上午逛巷子裡的小店，下午進商場和超市把伴手禮買齊，晚上吃一頓好的。',
  map:{pts:['nimman'],route:['hotel','nimman','hotel']},
  items:[
-  ['09:30','食','早午餐','','睡晚一點再出門。Cross Vibe Decem 就在尼曼北邊，走路過去。',[],['cafe'],'graph'],
+  ['09:30','食','早午餐','','睡晚一點再出門。Cross Vibe Decem 就在尼曼北邊，走路過去。飯店有早餐，吃飽了這一格可以只喝咖啡。',[],['cafe'],'graph'],
   ['10:30','市','尼曼巷子裡的小店','นิมมานเหมินท์','從 Soi 1 逛到 Soi 17。藍染衣服、手作皮件、設計師選物店都藏在巷子裡，上午人少好逛。',['店家大多 10 點到 11 點開門']],
   ['12:30','食','午餐','','',[],LUNCH,'ksnimman'],
   ['14:00','市','One Nimman','','尼曼路口的紅磚商場。這裡有 Monsoon Tea 的森林茶，樓上是本地設計師的小店，手工皂、香氛和陶器都集中在這裡。',['約 11:00–22:00']],
@@ -1401,7 +1402,7 @@ depart:{title:'回程',range:'機場',book:'',
  sum:'11:25 的班機，上午沒有時間再排景點。吃完早餐就去機場。',
  map:{pts:['airport'],route:['hotel','airport']},
  items:[
-  ['07:00','食','早餐、退房','','訂房有含早餐就在飯店吃，沒有的話到 Maya 一帶找。吃完回房拿行李退房。',[]],
+  ['07:00','食','早餐、退房','','Cross Vibe Decem 的訂房含早餐，在飯店吃。吃完回房拿行李退房。',[]],
   ['08:30','車','往清邁機場','','從 Cross Vibe Decem 到機場約 6 公里。週五早上會遇到上班車潮，抓 30 分鐘。9 點前到，離起飛還有 2 個多小時，夠排隊託運和過安檢。',['Grab 約 150–200 銖','車程 20–30 分鐘']],
   ['11:25','機','華航 CI852 起飛','','直飛桃園，飛行約 3 小時 25 分。',[]],
   ['15:50','機','抵達桃園機場','','台灣時間。行李裡如果還有肉類製品，在入境檢查前丟進檢疫棄置箱，不會受罰。',[]]
