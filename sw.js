@@ -1,9 +1,9 @@
 // 清邁行程網頁的離線快取。VERSION 由 build_site.ps1 在建置時填入。
-const VERSION = '20261219-212854';
+const VERSION = '20261219-213332';
 const CACHE = 'chiangmai-trip-' + VERSION;   // 頁面與字型樣式，每次改版換新
 const IMG_CACHE = 'chiangmai-trip-img';       // 照片，跨版本保留，避免重複下載
 const PRECACHE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
-const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];   // 字型，以及米其林位置圖用的 Leaflet
+const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];   // 字型（cdnjs 是以前米其林位置圖用的，網頁現在已經不載入它）
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
