@@ -749,7 +749,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
             <li>1/5 晚上的蘭納帝王餐晚餐秀：<a href="https://www.kkday.com/zh-tw/product/136203" target="_blank" rel="noopener">KKday 含接送</a>。旺季的好位子要早訂。</li>
             <li>1/4 的<a href="https://www.kkday.com/zh-tw/product/20563" target="_blank" rel="noopener">夜間動物園門票（KKday）</a>和<a href="https://www.klook.com/zh-TW/activity/29557-grand-canyon-water-park-ticket-chiang-mai/" target="_blank" rel="noopener">大峽谷水上樂園門票（Klook）</a>，線上買通常比現場便宜，也不用排隊。</li>
             <li>1/6 的 <a href="https://www.kkday.com/zh-tw/product/20649" target="_blank" rel="noopener">X-Centre ATV（KKday）</a>和叢林飛索。</li>
-            <li>1/2 的料理課、各天的包車、SPA 套裝、機場接送和泰國 eSIM，兩個平台都有，可以比價後再訂。</li>
+            <li>各天的包車、SPA 套裝、機場接送和泰國 eSIM，兩個平台都有，可以比價後再訂。</li>
             <li>每天行程表裡能線上訂的項目，展開後都有「線上訂」的連結。價格和場次以訂票頁當下為準。</li>
           </ul>
         </div>
@@ -818,7 +818,6 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
             <tr><td>兩天包車</td><td class="amt">1,650–2,150</td><td class="why">南郊和湄林山區各一天，兩人分攤</td></tr>
             <tr><td>飛索與 ATV</td><td class="amt">4,000–5,800</td><td class="why">飛索套餐 2,000–3,500 銖，ATV 1 小時 2,000–2,300 銖</td></tr>
             <tr><td>大象保護區</td><td class="amt">2,500–3,500</td><td class="why">半日到全日方案</td></tr>
-            <tr><td>體驗課</td><td class="amt">1,000–1,500</td><td class="why">週六上午的半日料理課，含接送</td></tr>
             <tr><td>晚上的表演</td><td class="amt">1,050–1,350</td><td class="why">帝王餐晚餐秀含晚餐，加一場歌舞秀</td></tr>
             <tr><td>三餐</td><td class="amt">4,000–7,000</td><td class="why">每天 500–900 銖，小吃和餐廳各半</td></tr>
             <tr><td>門票</td><td class="amt">2,000–2,700</td><td class="why">水上樂園、夜間動物園、皇家花園和幾座寺院</td></tr>
@@ -826,7 +825,7 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
             <tr><td>市區交通</td><td class="amt">1,200–1,800</td><td class="why">Grab 和雙條車</td></tr>
             <tr><td>網路</td><td class="amt">約 300</td><td class="why">8 天 eSIM</td></tr>
           </tbody>
-          <tfoot><tr><td>合計</td><td class="amt">約 24,000–41,000</td><td class="why">不含機票和伴手禮。元旦連假是旺季，機票以華航官網當下的報價為準。</td></tr></tfoot>
+          <tfoot><tr><td>合計</td><td class="amt">約 23,000–39,000</td><td class="why">不含機票和伴手禮。元旦連假是旺季，機票以華航官網當下的報價為準。</td></tr></tfoot>
         </table>
       </div>
     </div>
@@ -906,6 +905,7 @@ var P={
   bkw:[70,246,'Baan Kang Wat','b','market'],
   jingjai:[258,62,'真心市集','t','market'],
   warorot:[330,172,'瓦洛洛市場','t','market'],
+  coconut:[400,56,'椰子市集','t','market'],
   riverside:[394,200,'河岸晚餐','bs','dine'],
   chiangman:[266,150,'清曼寺','l','temple'],
   threekings:[232,172,'三王像','b','monument'],
@@ -929,7 +929,7 @@ function stayNote(i){
   if(i===0)return ['住宿','今晚起住 '+A.name+' 三晚，'+A.where+'。14:00 起可以入住，早到先寄行李。'+bf(A)+' '+gmap(A.q,'地圖')];
   if(i===MOVE_DAY)return ['換飯店','早上從 '+A.short+' 退房，最晚 12:00。今晚起住 '+B.name+' 四晚，'+B.where+'，14:00 起可以入住。訂房含早餐，明天早上開始吃。兩間直線相距約 3 公里，搭 Grab 約 15 分鐘。 '+gmap(B.q,'地圖')];
   if(i===DAYS.length-1)return ['退房','早餐在飯店吃。從 '+B.short+' 退房，最晚 12:00。'];
-  return ['住宿',h.name+'，'+h.where+'。'+bf(h)+(i===MOVE_DAY-1?'明天早上退房換飯店，今晚先把行李收好。':'')+' '+gmap(h.q,'地圖')];
+  return ['住宿',h.name+'，'+h.where+'。'+(i===1&&!h.bf?'訂房不含早餐，今天的早餐到椰子市集吃。':bf(h))+(i===MOVE_DAY-1?'明天早上退房換飯店，今晚先把行李收好。':'')+' '+gmap(h.q,'地圖')];
 }
 function hotelCap(i){
   var hs=i===undefined?HOTELS:hotelsOf(i);
@@ -1100,7 +1100,7 @@ var MQ={
  '真心市集':'Jing Jai Market Chiang Mai','Baan Kang Wat 藝術村':'Baan Kang Wat Chiang Mai','悟孟寺':'Wat Umong Chiang Mai',
  '週日夜市':'Tha Phae Gate Chiang Mai','在寺院中庭吃晚餐':'Wat Phan On Chiang Mai',
  '皇家花園':'Royal Park Rajapruek Chiang Mai','大峽谷水上樂園':'Grand Canyon Water Park Chiang Mai','清邁夜間動物園':'Chiang Mai Night Safari',
- '大象自然公園':'Elephant Nature Park Chiang Mai','瓦洛洛市場':'Warorot Market Chiang Mai',
+ '大象自然公園':'Elephant Nature Park Chiang Mai','瓦洛洛市場':'Warorot Market Chiang Mai','椰子市集':'Coconut Market Chiang Mai',
  '叢林飛索與叢林滑車':'Pongyang Jungle Coaster & Zipline','ATV 越野':'X-Centre Chiang Mai',
  '尼曼巷子裡的小店':'Nimmanhaemin Road Chiang Mai','One Nimman':'One Nimman Chiang Mai','One Nimman 傍晚散步':'One Nimman Chiang Mai',
  'Maya 百貨和超市':'MAYA Lifestyle Shopping Center Chiang Mai',
@@ -1177,18 +1177,19 @@ arrive:{title:'抵達，先把古城走一圈',range:'市區，步行',book:'',
  ],
  notes:[['交通','除了機場進城，今天其他路程都能用走的。古城東西向走完大約 20 分鐘。']]},
 
-saturday:{title:'學做泰菜、瓦洛洛市場、週六夜市',range:'市區',book:'上午的體驗課',
- sum:'不上山，整天留在城裡。上午去上一堂課，下午按摩後逛瓦洛洛市場買伴手禮，傍晚逛只有週六才有的瓦萊路夜市。',
- map:{pts:['warorot'],segs:['wualai'],route:['hotel','warorot','hotel']},
+/* 2026-12-19 使用者改的順序：早上椰子市集吃早餐逛街、中午順路吃米其林、下午瓦洛洛市場、回飯店休息、晚上週六夜市。
+   可以換店的只有第 2 列（索引 1）的午餐；其他列不要加選項池，免得撞到以前存在 saturday:0、saturday:2 的選擇。 */
+saturday:{title:'椰子市集、瓦洛洛市場、週六夜市',range:'市區，Grab 串點',book:'',
+ sum:'早上搭車到城東北的椰子市集吃早餐、逛市集，中午回到瓦洛洛市場旁邊吃米其林必比登的粿汁，下午逛瓦洛洛市場買伴手禮。回飯店睡個午覺，傍晚去只有週六才有的瓦萊路夜市。',
+ map:{pts:['coconut','warorot'],segs:['wualai'],route:['hotel','coconut','warorot','hotel']},
  items:[
-  ['09:00','學','上午的活動','','',[],['klass'],'cookingclass'],
-  ['13:30','歇','回飯店休息','','料理課會吃自己做的午餐。選了泰拳或藍染這類比較短的課，中午就在古城裡找一家吃。',[]],
-  ['14:30','歇','按摩','','',[],['massage'],'lila'],
-  ['15:45','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市，隔壁的昌莫路有一整排藤編店。伴手禮在這裡買最便宜。逛到 17:15 左右，東西先提回飯店放，再去夜市。',['約 18:00 收攤','從 Amora Tapae 走路約 10 分鐘']],
-  ['17:30','市','瓦萊路週六夜市','ถนนคนเดินวัวลาย','從清邁門往西南走的一條銀器老街，每週六封街。比週日夜市小，手工銀飾和本地小吃比較多。晚餐就在夜市裡邊走邊吃。',['約 17:00–22:00']],
-  ['19:00','寺','銀廟','วัดศรีสุพรรณ','整座戒堂包著手工敲花的銀片和鋁片，晚上會打燈。依寺方規定，女性不能進入戒堂內部，可以在外面看。',['門票約 50 銖','在夜市旁的巷子裡']]
+  ['08:30','市','椰子市集','ตลาดมะพร้าว','只有週六、週日早上才有的市集，攤子擺在水道兩旁的椰子樹下。這裡以椰子做的點心和飲料出名，早餐就在市集裡邊走邊吃，吃飽再逛其他攤子。8 點從飯店出發，早一點到人少，也比較不曬。逛到 11 點左右。元旦連假的營業時間可能有變，出門前先在 Google 地圖看一下當天有沒有開。',['週六、週日約 08:00–14:00','從 Amora Tapae 搭 Grab 約 20 分鐘']],
+  ['11:45','食','午餐','','從椰子市集搭 Grab 回市區，直接在瓦洛洛市場旁邊下車，吃完走路就到市場。想坐下來慢慢吃，可以換成塔佩路上的 Kiti Panit；只想吃點小東西，過河前在蓋寺對面的 Lung Khajohn Wat Ket 買蒸米皮餃。元旦連假小店可能休息，沒開就換一家。',[],['michelin'],'guayjub'],
+  ['13:00','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市，隔壁的昌莫路有一整排藤編店。伴手禮在這裡買最便宜。逛到 14:30 左右，東西直接提回飯店。',['約 18:00 收攤','回 Amora Tapae 走路約 10 分鐘']],
+  ['14:45','歇','回飯店休息','','把買的東西放好，睡個午覺。早上起得早，晚上的夜市要走不少路。',[]],
+  ['17:30','市','瓦萊路週六夜市','ถนนคนเดินวัวลาย','從清邁門往西南走的一條銀器老街，每週六封街。比週日夜市小，手工銀飾和本地小吃比較多。晚餐就在夜市裡邊走邊吃。夜市中段巷子裡的銀廟晚上會打燈，逛到那裡可以順便進去看，門票約 50 銖。',['約 17:00–22:00','從飯店搭雙條車或 Grab 約 10 分鐘']]
  ],
- notes:[['交通','今天都在市區。紅色雙條車（rod daeng）隨招隨停，上車前跟司機說目的地，同方向就載，每人 30 銖起。從瓦洛洛市場到週六夜市約 2 公里，搭雙條車或 Grab。'],['伴手禮','泰北香腸、炸豬皮這類豬肉製品不能帶回台灣，想吃就在當地吃完。龍眼乾、茶葉、香料包可以帶。']]},
+ notes:[['交通','去椰子市集來回都叫 Grab，單程約 5 公里。市集在住宅區裡，回程叫車可能要等幾分鐘。午餐、瓦洛洛市場和飯店之間都走得到。晚上去週六夜市約 2 公里，搭紅色雙條車（rod daeng，上車前跟司機說目的地，每人 30 銖起）或 Grab。'],['伴手禮','泰北香腸、炸豬皮這類豬肉製品不能帶回台灣，想吃就在當地吃完。龍眼乾、茶葉、香料包可以帶。']]},
 
 suthep:{title:'清晨上素帖山，傍晚逛週六夜市',range:'山上 35 分鐘，其餘市區',book:'',
  sum:'素帖寺要趁早，9 點以後遊覽車就到了。下午在尼曼喝咖啡，傍晚去只有週六才有的瓦萊路夜市。',
