@@ -597,6 +597,14 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
 .chip-btn{font:inherit;font-size:var(--s-1);font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--gold);border-radius:2px;padding:.3rem .7rem;cursor:pointer}
 .chip-btn:hover{border-color:var(--red)}
 .chip-btn[aria-pressed="true"]{background:var(--tung);color:var(--on-tung);border-color:var(--tung)}
+.mm-pane:not([hidden]){display:grid;gap:.5rem}
+/* 手繪美食地圖（img/ 裡的圖）：一次一張，點圖放大後在框裡拖著看 */
+.fmap{border:1.5px solid var(--gold);background:#F6EFDD;overflow:auto}
+.fmap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.fmap button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.fmap img{display:block;width:100%;max-width:none;height:auto}
+.fmap.zoom{max-height:78vh;overscroll-behavior:contain}
+.fmap.zoom button{width:max(1344px,150%);cursor:zoom-out}
 .mmap-legend{font-size:var(--s-1);color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:.1rem .8rem;margin-left:auto}
 .mmap-legend span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .lg{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
@@ -726,14 +734,29 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
       <p class="sec-lede">《米其林指南》在清邁一共列了 54 家：1 家一星、20 家必比登推介、33 家入選餐廳。必比登給的是價錢實在的好味道，路邊攤也在榜上。54 家都放進了每一餐的「換一個」清單，這裡是完整名單，每一級由離飯店近的排到遠的，兩間飯店的距離都列了。</p>
       <p class="sec-lede">地點、營業時間和訂位方式取自<a href="https://guide.michelin.com/tw/zh_TW/chiang-mai-region/chiang-mai/restaurants" target="_blank" rel="noopener">米其林官網</a>各店的頁面（2026 年 11 月 25 日查），距離是直線距離。小吃攤和麵店標「不用訂」是照店型判斷的。餐廳的照片有版權，沒有放進這一頁，點「米其林頁面」或「Google 地圖」可以看。</p>
       <div class="mmap-wrap" id="mmap-wrap">
-        <div class="mmap-tools">
-          <button type="button" class="chip-btn" data-mview="city" aria-pressed="true">市區</button>
-          <button type="button" class="chip-btn" data-mview="all" aria-pressed="false">全部 54 家</button>
-          <button type="button" class="chip-btn" id="mlocate">我的位置</button>
-          <span class="mmap-legend"><span><i class="lg mm-star"></i>一星</span><span><i class="lg mm-bib"></i>必比登</span><span><i class="lg mm-sel"></i>入選</span><span><i class="lg mm-gate"></i>飯店</span></span>
+        <div class="mmap-tools" role="group" aria-label="選一張地圖">
+          <button type="button" class="chip-btn" data-fmap="0" aria-pressed="true">全覽</button>
+          <button type="button" class="chip-btn" data-fmap="1" aria-pressed="false">古城、塔佩門</button>
+          <button type="button" class="chip-btn" data-fmap="2" aria-pressed="false">尼曼、清大</button>
+          <button type="button" class="chip-btn" data-fmap="3" aria-pressed="false">賓河、瓦洛洛</button>
+          <button type="button" class="chip-btn" data-fmap="4" aria-pressed="false">郊區</button>
+          <button type="button" class="chip-btn" data-fmap="5" aria-pressed="false">全覽 2</button>
+          <button type="button" class="chip-btn" data-fmap="live" aria-pressed="false">實際位置圖</button>
         </div>
-        <div class="mmap" id="mmap" role="group" aria-label="米其林餐廳位置圖"></div>
-        <p class="map-cap" id="mmap-note">點圓點看店名、營業時間和訂位方式。用手指或滑鼠拖動，按 ＋ － 縮放。</p>
+        <div class="mm-pane" id="fmap-box">
+          <div class="fmap" id="fmap"><button type="button" id="fmap-zoom" aria-label="放大這張圖"><img id="fmap-img" src="img/027c910b-1625-450a-8cca-0390a718e49f.webp" alt="手繪美食地圖：清邁 54 家米其林餐廳全覽，分成古城、尼曼、賓河、長康路和郊區" width="1344" height="756" loading="lazy"></button></div>
+          <p class="map-cap" id="fmap-note">點圖放大，再點一次縮回。這幾張是示意圖，比例和位置不精確，圖上有些店名和小字有誤；地址和訂位以下面的名單為準，要找確切位置按「實際位置圖」。</p>
+        </div>
+        <div class="mm-pane" id="mmap-live" hidden>
+          <div class="mmap-tools">
+            <button type="button" class="chip-btn" data-mview="city" aria-pressed="true">市區</button>
+            <button type="button" class="chip-btn" data-mview="all" aria-pressed="false">全部 54 家</button>
+            <button type="button" class="chip-btn" id="mlocate">我的位置</button>
+            <span class="mmap-legend"><span><i class="lg mm-star"></i>一星</span><span><i class="lg mm-bib"></i>必比登</span><span><i class="lg mm-sel"></i>入選</span><span><i class="lg mm-gate"></i>飯店</span></span>
+          </div>
+          <div class="mmap" id="mmap" role="group" aria-label="米其林餐廳位置圖"></div>
+          <p class="map-cap" id="mmap-note">點圓點看店名、營業時間和訂位方式。用手指或滑鼠拖動，按 ＋ － 縮放。</p>
+        </div>
       </div>
       <div class="mlist" id="mlist"></div>
     </div>
@@ -1804,7 +1827,43 @@ $('mlist').innerHTML='<table class="mtable"><thead><tr><th scope="col">店名</t
     return h;
   })()+'</tbody></table>';
 
-/* ── 米其林位置圖：Leaflet 加 OpenStreetMap 底圖。第一次翻到這一頁才下載地圖元件。
+/* ── 手繪美食地圖：img/ 裡的六張圖，一次顯示一張，點圖放大。
+      最後一顆按鈕「實際位置圖」才是下面的 Leaflet 地圖，按了才下載地圖元件。 ── */
+var FMAPS=[
+  ['027c910b-1625-450a-8cca-0390a718e49f','手繪美食地圖：清邁 54 家米其林餐廳全覽，分成古城、尼曼、賓河、長康路和郊區'],
+  ['7fa602f7-911f-4193-abf5-a0e9cb210394','手繪美食地圖：古城和塔佩門一帶的 18 家米其林餐廳'],
+  ['b693e3da-0ed7-4e36-b29b-05885f9ef2f7','手繪美食地圖：尼曼和清邁大學一帶的 10 家米其林餐廳'],
+  ['019b75b5-9d4f-4cdd-b71f-0b2fb4026eab','手繪美食地圖：賓河畔、瓦洛洛市場和長康路一帶的 14 家米其林餐廳'],
+  ['9f004fca-bae6-49ed-b640-0bbd4841bf61','手繪美食地圖：湄林、杭東、山甘烹等郊區的 12 家米其林餐廳'],
+  ['4e3c8615-8edc-4d9e-bdb0-a395e3dc232a','手繪美食地圖：清邁 54 家米其林餐廳全覽，另一種畫法']
+],fmapCur='0',FMAP_NOTE=$('fmap-note').textContent;
+function fmapSrc(i){return 'img/'+FMAPS[i][0]+'.webp'}
+function fmapZoom(on,fx,fy){
+  var box=$('fmap'),im=$('fmap-img');
+  box.classList.toggle('zoom',on);
+  $('fmap-zoom').setAttribute('aria-label',on?'縮回原來大小':'放大這張圖');
+  if(on){box.scrollLeft=fx*im.offsetWidth-box.clientWidth/2;box.scrollTop=fy*im.offsetHeight-box.clientHeight/2}
+}
+function fmapShow(v,then){
+  fmapCur=String(v);
+  var live=fmapCur==='live';
+  $('fmap-box').hidden=live;$('mmap-live').hidden=!live;
+  document.querySelectorAll('[data-fmap]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-fmap')===fmapCur)});
+  if(live){initMichMap(then);return}
+  fmapZoom(false);
+  var im=$('fmap-img');im.loading='eager';im.alt=FMAPS[+v][1];im.src=fmapSrc(+v);
+}
+document.querySelectorAll('[data-fmap]').forEach(function(b){
+  b.addEventListener('click',function(){fmapShow(b.getAttribute('data-fmap'))});
+});
+$('fmap-zoom').addEventListener('click',function(e){
+  var r=$('fmap-img').getBoundingClientRect(),key=e.detail===0||!r.width||!r.height;   /* 用鍵盤按的時候放大到正中間 */
+  fmapZoom(!$('fmap').classList.contains('zoom'),key?.5:(e.clientX-r.left)/r.width,key?.5:(e.clientY-r.top)/r.height);
+});
+$('fmap-img').addEventListener('error',function(){$('fmap-note').textContent='這張圖載入不了。連上網路後再按一次，或改看「實際位置圖」和下面的名單。'});
+$('fmap-img').addEventListener('load',function(){$('fmap-note').textContent=FMAP_NOTE});
+
+/* ── 米其林位置圖：Leaflet 加 OpenStreetMap 底圖。第一次按「實際位置圖」才下載地圖元件。
       底圖抓不到的時候（離線、claude.ai 的版本）改畫護城河和賓河的示意線，圓點的相對位置仍然是對的。 ── */
 var LEAFLET='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',LEAFLET_SRI='sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO';
 var mmap=null,mmarks={},mmapState=0,meMark=null,GATE_LL=[18.7877,98.9933];
@@ -1885,7 +1944,7 @@ $('mlocate').addEventListener('click',function(){
 $('mlist').addEventListener('click',function(e){
   var b=e.target.closest('[data-mfocus]');if(!b)return;
   var k=b.getAttribute('data-mfocus');
-  initMichMap(function(){
+  fmapShow('live',function(){
     $('mmap-wrap').scrollIntoView({block:'start'});
     var mk=mmarks[k];if(!mk)return;
     mmap.setView(mk.getLatLng(),16);mk.openPopup();
@@ -2015,7 +2074,7 @@ function show(i){
   prevBtn.disabled=i===0;nextBtn.disabled=i===PAGES.length-1;
   nowEl.innerHTML='<b>'+(i+1)+' / '+PAGES.length+'</b>'+pg.name+(pg.day!==undefined?'　'+PLANS[planOf(pg.day)].title:'');
   if(location.hash.slice(1)!==pg.id){try{history.replaceState(null,'','#'+pg.id)}catch(e){try{location.hash=pg.id}catch(e2){}}}
-  if(pg.id==='michelin')initMichMap();
+  if(pg.id==='michelin'&&fmapCur==='live')initMichMap();
 }
 function go(i){
   if(i<0||i>=PAGES.length||i===cur||busy)return;
@@ -2039,12 +2098,12 @@ document.addEventListener('click',function(e){
 window.addEventListener('hashchange',function(){var i=pageIndex(location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
 document.addEventListener('keydown',function(e){
   var t=e.target.tagName;if(t==='SELECT'||t==='INPUT'||t==='TEXTAREA'||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.target.closest&&e.target.closest('.mmap'))return;   /* 位置圖裡的方向鍵是移動地圖 */
+  if(e.target.closest&&e.target.closest('.mmap,.fmap.zoom'))return;   /* 位置圖和放大的手繪圖裡，方向鍵是移動地圖 */
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
 });
 var tx=0,ty=0,inMap=false;
-pagesEl.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;inMap=!!(e.target.closest&&e.target.closest('.mmap'))},{passive:true});
+pagesEl.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;inMap=!!(e.target.closest&&e.target.closest('.mmap,.fmap.zoom'))},{passive:true});
 pagesEl.addEventListener('touchend',function(e){
   if(inMap)return;   /* 在位置圖上滑是拖地圖，不換頁 */
   var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
@@ -2170,6 +2229,7 @@ function pwaInit(){
   navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(reg){
     var seen={},urls=[];
     Object.keys(PHOTO).forEach(function(k){var u='img/'+PHOTO[k][0]+'.jpg';if(!seen[u]){seen[u]=1;urls.push(u)}});
+    FMAPS.forEach(function(f,i){urls.push(fmapSrc(i))});
     document.querySelectorAll('link[rel="stylesheet"][href]').forEach(function(n){urls.push(n.href)});
     urls.push(LEAFLET);
     if(reg.active)reg.active.postMessage({type:'warm',urls:urls});
