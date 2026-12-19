@@ -91,6 +91,13 @@ a{color:inherit}
 .hero-map{grid-area:map}
 .map{background:var(--paper);border:1px solid var(--line)}
 .map svg{display:block;width:100%;height:auto}
+/* 每日示意圖有手繪版（img/ 裡的圖）的那幾天，用圖取代上面的線條地圖 */
+.map-pic{display:flex;align-items:center;justify-content:center}
+.map-img{display:block;max-width:100%;height:auto}
+.bgmap .map-pic{flex:1 1 0;min-height:0}
+.bgmap .map-img{width:auto;max-height:100%;border:1.5px solid var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .map-img{filter:brightness(.84) saturate(.9)}}
+:root[data-theme="dark"] .map-img{filter:brightness(.84) saturate(.9)}
 .map-cap{font-size:var(--s-1);color:var(--ink-soft);padding-top:.5rem;line-height:1.6}
 .map-cap i{display:inline-block;width:.6em;height:.6em;background:var(--ink);margin-right:.35em;vertical-align:.05em}
 .map-cap i.dia{transform:rotate(45deg);margin-left:.1em;margin-right:.45em}
@@ -1162,7 +1169,7 @@ var DINNER='回飯店梳洗後再出門吃。',LUNCH=['michelin','northern','kha
 var PLANS={
 arrive:{title:'抵達，先把古城走一圈',range:'市區，步行',book:'',
  sum:'清晨的班機，上午就到。第一天不排遠的，把古城兩座大寺看完，晚上吃夜市。',
- map:{pts:['airport','chediluang','phrasingh'],route:['airport','hotel','chediluang','phrasingh','hotel']},
+ map:{pts:['airport','chediluang','phrasingh'],route:['airport','hotel','chediluang','phrasingh','hotel'],img:['96575c8a-6934-4a88-998c-0be4f233f297',1120,887]},
  items:[
   ['04:40','車','出門往桃園機場','','機場捷運首班車大約 6 點才發，趕不上 07:20 的班機。前一晚先預約接送，或自己開車。',['起飛前 2 小時到櫃檯']],
   ['07:20','機','華航 CI851 起飛','','桃園直飛清邁，飛行約 4 小時 5 分。航廈以電子機票為準。',[]],
@@ -1488,6 +1495,11 @@ function baseMap(id){
     +'<path class="m-gate" d="M290 184v12M170 184v12M224 130h12M230 250h12"/>'
     +'<g class="m-towers"><rect x="165.5" y="125.5" width="9" height="9"/><rect x="285.5" y="125.5" width="9" height="9"/><rect x="165.5" y="245.5" width="9" height="9"/><rect x="285.5" y="245.5" width="9" height="9"/></g>';
 }
+/* 手繪版的每日示意圖。行程的 map.img 是 [img/ 裡的檔名（不含 .webp）, 寬, 高]；圖裡已經畫好停留點、路線和圖說。
+   有 img 的行程用這張圖，沒有的照舊畫下面的線條地圖。 */
+function mapPic(m,alt){
+  return '<div class="map-pic"><img class="map-img" src="img/'+m.img[0]+'.webp" alt="'+alt+'" width="'+m.img[1]+'" height="'+m.img[2]+'"></div>';
+}
 /* day 是 DAYS 的索引，決定畫哪一間飯店；不給就兩間都畫。路線裡的 'hotel' 起點是早上那間，其餘是晚上那間 */
 function mapSVG(m,alt,day){
   var id='m'+(++MAP_SERIAL),s='<svg viewBox="0 0 440 380" role="img" aria-label="'+alt+'">'+baseMap(id),labels='';
@@ -1666,7 +1678,9 @@ function dayHTML(i){
   var notes=p.notes.concat([stayNote(i)],d.extra?[d.extra]:[]).map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
   /* 手機上地圖排在行程後面（桌機用左半邊的背景地圖，這塊不顯示） */
   var hasPts=(p.map.pts||[]).length>0,alt=d.date+' '+p.title;
-  var inmap='<div class="day-inmap"><p class="inmap-title">今天的路線</p><div class="map">'
+  var inmap=p.map.img
+    ?'<div class="day-inmap"><p class="inmap-title">今天的路線</p><div class="map">'+mapPic(p.map,alt+'，手繪位置示意圖')+'</div></div>'
+    :'<div class="day-inmap"><p class="inmap-title">今天的路線</p><div class="map">'
     +(p.trip?tripSVG(p.trip,alt+'，路線剖面示意圖'):'')+(hasPts||!p.trip?mapSVG(p.map,alt+'，位置示意圖',i):'')+'</div>'
     +'<p class="map-cap">'+(p.trip?'路線剖面是示意，距離和海拔都是概略值。':'')+(hasPts||!p.trip?hotelCap(i)+'圓圈是今天的停留點，虛線是大致的移動順序。':'')+'</p></div>';
   return '<div class="wrap"><div class="panel">'+frame(
@@ -1751,6 +1765,9 @@ function renderBg(){
     if(narrow){
       /* 手機：背景只放一張淡淡的地圖，看得清楚的那張排在行程後面 */
       h+=mapSVG((p.map.pts||[]).length||!p.trip?p.map:{overview:true},'',pg.day);
+    }else if(p.map.img){
+      /* 桌機：有手繪版就整張換掉，圖說已經畫在圖裡 */
+      bg.innerHTML=mapPic(p.map,'');return;
     }else{
       if(p.trip)h+=tripSVG(p.trip,'');
       if(!p.trip||p.map.pts.length)h+=mapSVG(p.map,'',pg.day);
@@ -2095,6 +2112,7 @@ function pwaInit(){
     var seen={},urls=[];
     Object.keys(PHOTO).forEach(function(k){var u='img/'+PHOTO[k][0]+'.jpg';if(!seen[u]){seen[u]=1;urls.push(u)}});
     FMAPS.forEach(function(f,i){urls.push(fmapSrc(i))});
+    Object.keys(PLANS).forEach(function(k){var im=PLANS[k].map&&PLANS[k].map.img;if(im)urls.push('img/'+im[0]+'.webp')});
     document.querySelectorAll('link[rel="stylesheet"][href]').forEach(function(n){urls.push(n.href)});
     if(reg.active)reg.active.postMessage({type:'warm',urls:urls});
   }).catch(function(){});
