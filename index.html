@@ -1083,11 +1083,13 @@ var PRICE_W=['','平價','中價位','高價位','最高價位'],RESV_W={o:'可�
   var G=[18.7877,98.9933],R=Math.PI/180,rank={star:0,bib:1,sel:2};
   function dist(m,c){var x=(m[12]-c[1])*R*Math.cos((m[11]+c[0])/2*R),y=(m[11]-c[0])*R;return Math.sqrt(x*x+y*y)*6371}
   function kmW(v){return v<10?Math.round(v*10)/10:Math.round(v)}
+  /* 店家自己的 Facebook 粉專（使用者提供的才放）。名單的訂位欄會多一個連結 */
+  var MICH_FB={meena:'https://www.facebook.com/meena.rice.based/'};
   MICH.forEach(function(m){m.km=dist(m,G);m.ka=dist(m,HOTELS[0].ll);m.kb=dist(m,HOTELS[1].ll);m.near=Math.min(m.ka,m.kb)});
   MICH.sort(function(a,b){return rank[a[3]]-rank[b[3]]||a.near-b.near});
   MICH.forEach(function(m){
     var far='離 Amora '+kmW(m.ka)+' 公里、Decem '+kmW(m.kb)+' 公里';
-    MI[m[0]]={area:m[6],far:far,hours:m[7],resv:m[8],phone:m[9],cuisine:m[4],price:PRICE_W[m[5]],
+    MI[m[0]]={area:m[6],far:far,hours:m[7],resv:m[8],phone:m[9],cuisine:m[4],price:PRICE_W[m[5]],fb:MICH_FB[m[0]]||'',
       url:'https://guide.michelin.com/tw/zh_TW/chiang-mai-region/chiang-mai/restaurant/'+m[10]};
     POOLS.michelin[m[0]]=[m[1],m[2],m[13],
       [m[4]+'，'+PRICE_W[m[5]],m[6]+'，'+far,m[7],RESV_W[m[8]]+(m[8]==='p'||m[8]==='m'?' '+m[9]:'')].concat(m[14]||[]),m[3]];
@@ -1192,7 +1194,7 @@ saturday:{title:'椰子市集、瓦洛洛市場、週六夜市',range:'市區與
  map:{pts:['coconut','warorot'],segs:['wualai'],route:['hotel','coconut','warorot','hotel'],img:['01c6e34a-18a8-4810-9441-59d118d404eb',1152,864]},   /* 圖上畫了時間和午餐店名，行程再改時這張圖要重生 */
  items:[
   ['08:30','市','椰子市集','ตลาดมะพร้าว','只有週六、週日早上才有的市集，攤子擺在水道兩旁的椰子樹下。這裡以椰子做的點心和飲料出名，早餐就在市集裡邊走邊吃，吃飽再逛其他攤子。8 點從飯店出發，早一點到人少，也比較不曬。逛到 11 點左右。元旦連假的營業時間可能有變，出門前先在 Google 地圖看一下當天有沒有開。',['週六、週日約 08:00–14:00','從 Amora Tapae 搭 Grab 約 20 分鐘']],
-  ['11:45','食','午餐','','11 點從椰子市集搭 Grab 往東南到山甘烹，車程約 30 分鐘。假日中午人多，建議前一兩天先打電話訂位。吃完叫 Grab 回市區，直接到瓦洛洛市場，車程約 25 到 30 分鐘。想留在市區吃，可以換成瓦洛洛市場旁邊的 Guay Jub Chang Moi Tat Mai，下車走路就到市場。',[],['michelin'],'meena'],
+  ['11:45','食','午餐','','11 點從椰子市集搭 Grab 往東南到山甘烹，車程約 30 分鐘。假日中午人多，建議前一兩天先訂位：打電話，或到 Meena 的 <a class="gmap" href="https://www.facebook.com/meena.rice.based/" target="_blank" rel="noopener">Facebook 粉專</a>傳訊息問。吃完叫 Grab 回市區，直接到瓦洛洛市場，車程約 25 到 30 分鐘。想留在市區吃，可以換成瓦洛洛市場旁邊的 Guay Jub Chang Moi Tat Mai，下車走路就到市場。',[],['michelin'],'meena'],
   ['13:45','市','瓦洛洛市場','กาดหลวง','清邁人叫它 Kad Luang，意思是大市場。一樓賣泰北香腸、青辣椒醬、龍眼乾，旁邊是花市，隔壁的昌莫路有一整排藤編店。伴手禮在這裡買最便宜。逛到 15:00 左右，東西直接提回飯店。',['約 18:00 收攤','回 Amora Tapae 走路約 10 分鐘']],
   ['15:15','歇','回飯店休息','','把買的東西放好，躺一下。早上起得早，晚上的夜市要走不少路。',[]],
   ['17:30','市','瓦萊路週六夜市','ถนนคนเดินวัวลาย','從清邁門往西南走的一條銀器老街，每週六封街。比週日夜市小，手工銀飾和本地小吃比較多。晚餐就在夜市裡邊走邊吃。夜市中段巷子裡的銀廟晚上會打燈，逛到那裡可以順便進去看，門票約 50 銖。',['約 17:00–22:00','從飯店搭雙條車或 Grab 約 10 分鐘']]
@@ -1781,7 +1783,8 @@ function renderBg(){
 /* ── 米其林名單與伴手禮 ── */
 var GROUP_W={star:'米其林一星',bib:'必比登推介',sel:'入選餐廳'};
 function resvHTML(i){
-  var tel='<a class="m-tel" href="tel:'+i.phone.replace(/ /g,'')+'">'+i.phone+'</a>';
+  var tel='<a class="m-tel" href="tel:'+i.phone.replace(/ /g,'')+'">'+i.phone+'</a>'
+    +(i.fb?'<a class="m-tel" href="'+i.fb+'" target="_blank" rel="noopener">Facebook 粉專</a>':'');
   if(i.resv==='o')return '<a class="m-book" href="'+i.url+'" target="_blank" rel="noopener">線上訂位</a><small>在米其林頁面訂</small>';
   if(i.resv==='m')return '<span class="need">一定要訂</span>'+tel;
   if(i.resv==='p')return '電話訂位'+tel;
