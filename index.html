@@ -826,12 +826,12 @@ tr.more > td{background:color-mix(in srgb,var(--ground) 75%,transparent);border-
             <tr><td>大象保護區</td><td class="amt">2,500–3,500</td><td class="why">半日到全日方案</td></tr>
             <tr><td>晚上的表演</td><td class="amt">1,050–1,350</td><td class="why">帝王餐晚餐秀含晚餐，加一場歌舞秀</td></tr>
             <tr><td>三餐</td><td class="amt">4,000–7,000</td><td class="why">每天 500–900 銖，小吃和餐廳各半</td></tr>
-            <tr><td>門票</td><td class="amt">約 200–300</td><td class="why">幾座寺院和清邁大學遊園車</td></tr>
-            <tr><td>按摩</td><td class="amt">1,200–2,000</td><td class="why">三到四次</td></tr>
+            <tr><td>門票</td><td class="amt">約 100–200</td><td class="why">幾座寺院</td></tr>
+            <tr><td>按摩</td><td class="amt">2,100–3,700</td><td class="why">1/4 的兩小時 SPA 套裝 1,500–2,500 銖，加兩三次街邊按摩</td></tr>
             <tr><td>市區交通</td><td class="amt">1,200–1,800</td><td class="why">Grab 和雙條車</td></tr>
             <tr><td>網路</td><td class="amt">約 300</td><td class="why">8 天 eSIM</td></tr>
           </tbody>
-          <tfoot><tr><td>合計</td><td class="amt">約 20,000–35,000</td><td class="why">不含機票和伴手禮。元旦連假是旺季，機票以華航官網當下的報價為準。</td></tr></tfoot>
+          <tfoot><tr><td>合計</td><td class="amt">約 21,000–37,000</td><td class="why">不含機票和伴手禮。元旦連假是旺季，機票以華航官網當下的報價為準。</td></tr></tfoot>
         </table>
       </div>
     </div>
@@ -919,7 +919,6 @@ var P={
   rajapruek:[100,310,'皇家花園','t','garden'],
   nightsafari:[68,338,'夜間動物園','r','moon'],
   canyon:[120,364,'水上樂園','r','wave'],
-  cmu:[86,162,'清邁大學','l','garden'],
   occ:[208,298,'帝王餐晚餐秀','b','dine']
 };
 /* 住宿。key 對到上面的地圖座標，ll 是實際經緯度（OpenStreetMap）。1/4 早上從第一間退房，晚上住進第二間 */
@@ -1005,6 +1004,7 @@ var POOLS={
   zira:['Zira Spa','','塔佩門附近，介於街邊店和高級 SPA 之間，有獨立房間。',['精油 1.5 小時約 1,500–2,000 銖','要預約']],
   fahlanna:['Fah Lanna Spa','ฟ้าล้านนา สปา','蘭納風格的庭園 SPA，古城和尼曼都有店。價位中等，環境比街邊店好很多。',['套裝 2 小時約 1,500–2,500 銖','要預約']],
   oasis:['Oasis Spa','','清邁老牌的高級 SPA，獨棟房間、兩位按摩師的四手按摩是招牌。',['套裝 2 小時約 2,500–4,000 銖','要預約，有接送']],
+  nimmanmassage:['尼曼巷子裡的按摩店','','尼曼每條巷子都有按摩店。逛完找一家店面乾淨的，坐下來按腳或按肩頸。',['腳底 1 小時約 300–400 銖','不用預約']],
   foot:['夜市路邊腳底按摩','','週日夜市整條路邊都擺著躺椅，逛累了坐下來按半小時。',['30 分鐘約 100–150 銖']]
  },
  klass:{
@@ -1112,9 +1112,9 @@ var MQ={
  '皇家花園':'Royal Park Rajapruek Chiang Mai','大峽谷水上樂園':'Grand Canyon Water Park Chiang Mai','清邁夜間動物園':'Chiang Mai Night Safari',
  '大象自然公園':'Elephant Nature Park Chiang Mai','瓦洛洛市場':'Warorot Market Chiang Mai','椰子市集':'Coconut Market Chiang Mai',
  '叢林飛索與叢林滑車':'Pongyang Jungle Coaster & Zipline','ATV 越野':'X-Centre Chiang Mai',
- '尼曼巷子裡的小店':'Nimmanhaemin Road Chiang Mai','One Nimman':'One Nimman Chiang Mai','One Nimman 傍晚散步':'One Nimman Chiang Mai',
+ '尼曼巷子裡的小店':'Nimmanhaemin Road Chiang Mai','One Nimman':'One Nimman Chiang Mai','One Nimman 傍晚散步':'One Nimman Chiang Mai','One Nimman 喝茶散步':'One Nimman Chiang Mai',
  'Maya 百貨和超市':'MAYA Lifestyle Shopping Center Chiang Mai',
- '清曼寺':'Wat Chiang Man Chiang Mai','三王紀念像':'Three Kings Monument Chiang Mai','羅摩利寺':'Wat Lok Moli Chiang Mai','松達寺':'Wat Suan Dok Chiang Mai','清邁大學安康湖':'Ang Kaew Reservoir Chiang Mai University',
+ '清曼寺':'Wat Chiang Man Chiang Mai','三王紀念像':'Three Kings Monument Chiang Mai','羅摩利寺':'Wat Lok Moli Chiang Mai','松達寺':'Wat Suan Dok Chiang Mai',
  '山頂與安卡步道':'Doi Inthanon summit','國王塔與王后塔':'Phra Mahathat Naphamethanidon Doi Inthanon','Kew Mae Pan 稜線步道':'Kew Mae Pan Nature Trail','瓦吉拉坦瀑布':'Wachirathan Waterfall',
  '詩麗吉皇后植物園':'Queen Sirikit Botanic Garden','夢占山':'Mon Jam Chiang Mai','湄沙瀑布':'Mae Sa Waterfall Chiang Mai',
  '黏黏瀑布':'Bua Tong Sticky Waterfall','班顛寺':'Wat Ban Den Chiang Mai',
@@ -1122,7 +1122,7 @@ var MQ={
 };
 var OQ={
  changphuak:'Chang Phuak Gate Night Market Chiang Mai',cmgate:'Chiang Mai Gate Market',nightbazaar:'Chiang Mai Night Bazaar',
- streetshop:'',foot:'',lila:'Lila Thai Massage Chiang Mai',blind:'Perception Blind Massage Chiang Mai',temple:'Wat Pan Whaen Chiang Mai',
+ streetshop:'',foot:'',nimmanmassage:'',lila:'Lila Thai Massage Chiang Mai',blind:'Perception Blind Massage Chiang Mai',temple:'Wat Pan Whaen Chiang Mai',
  zira:'Zira Spa Chiang Mai',fahlanna:'Fah Lanna Spa Chiang Mai',oasis:'Oasis Spa Lanna Chiang Mai',
  chawee:'CHAWEE restaurant Chiang Mai',danchicken:'Dan Chicken Rice San Sai Chiang Mai',
  khao:'Khao restaurant Four Seasons Resort Chiang Mai',pari:'Pari- restaurant Sirimangkalajarn Chiang Mai',sanae:'Sanae Thai Cuisine Chiang Mai',chum:'Chum restaurant Saraphi Chiang Mai',talung:'Talung restaurant Chiang Mai',aeeen:'Aeeen Japanese Vegan Neo Shokudo Chiang Mai',
@@ -1231,21 +1231,21 @@ weekend:{title:'週末市集、藝術村與週日夜市',range:'市區，Grab �
  ],
  notes:[['交通','上午三個點彼此不近，用 Grab 串。回程在悟孟寺門口叫車，偶爾要等 10 分鐘。']]},
 
-/* 2026-12-23 使用者指定的 1/4：換飯店、早餐（先在古城吃或搬到尼曼再吃）、尼曼附近行程、午餐、晚上看秀吃晚餐。
-   這個行程綁著換飯店那天，不放進 FREE，1/4 也不再能整天互換。帝王餐晚餐秀原本排在 1/5 晚上，移到這裡。 */
-moveday:{title:'換飯店、尼曼周邊、帝王餐晚餐秀',range:'尼曼周邊，Grab 串點',book:'帝王餐晚餐秀',
- sum:'換飯店的一天，不排遠的。早上搬到尼曼，吃完早餐去看松達寺的白塔，下午搭遊園車逛清邁大學的安康湖，再回飯店辦入住、休息。晚上坐下來吃一頓泰北帝王餐，邊吃邊看蘭納傳統舞蹈。',
- map:{pts:['nimman','suandok','cmu','occ'],route:['hotel','nimman','suandok','cmu','hotel','occ']},
+/* 2026-12-23 使用者指定的 1/4：換飯店、早餐（先在古城吃或搬到尼曼再吃）、午餐、晚上看秀吃晚餐；同日再改成「在尼曼逛就好，排尼曼行程、體驗、美食」，
+   所以白天全部留在尼曼（原本排的松達寺和清邁大學拿掉）。這個行程綁著換飯店那天，不放進 FREE，1/4 也不再能整天互換。帝王餐晚餐秀原本排在 1/5 晚上，移到這裡。 */
+moveday:{title:'換飯店，尼曼吃喝與 SPA，晚上帝王餐',range:'尼曼，從飯店走路',book:'帝王餐晚餐秀和上午的 SPA',
+ sum:'換飯店的一天，白天都留在尼曼，全程走路。早上搬過來，喝一杯冠軍拉花當早餐，接著做兩小時的蘭納 SPA，中午在 One Nimman 吃農場餐廳，下午喝茶、逛紅磚商場，再回飯店辦入住。晚上坐下來吃一頓泰北帝王餐，邊吃邊看蘭納傳統舞蹈。',
+ map:{pts:['nimman','occ'],route:['hotel','nimman','hotel','occ']},
  items:[
   ['09:30','食','早餐','','兩種吃法。照這裡排的是先搬再吃：8:30 退房，直接到 Cross Vibe Decem 寄行李，再走到尼曼吃，不用拖著行李找店。想先在古城吃的話，行李留在房間，把這一格換成古城裡的 Akha Ama 或 Fern Forest，吃完回 Amora 退房（最晚 12:00）再搭車去尼曼，後面的行程順延一小時左右。',[],['cafe'],'ristr8to'],
-  ['10:45','寺','松達寺','วัดสวนดอก','從尼曼搭 Grab 往南約 10 分鐘。一大片白色的塔是歷代蘭納王室的骨灰塔，後面的背景就是素帖山。全是平地，不用爬。',['免費','停留 45 分鐘']],
-  ['12:00','食','午餐','','回到尼曼吃。',[],LUNCH,'gingerfarm'],
-  ['13:30','景','清邁大學安康湖','อ่างแก้ว','校園裡的水庫，湖面後面就是素帖山。從惠考路校門的遊客中心搭校園遊園車進去，車上有語音導覽，會在安康湖停。遊客中心離 Maya 百貨約 1 公里，走路 15 分鐘或搭 Grab。',['遊園車的票價和班次以現場公告為準','停留約 1 小時']],
-  ['15:00','歇','回飯店辦入住、休息','','14:00 以後可以進房。拿寄放的行李上樓，休息到傍晚。含接送的晚餐秀方案大約 17:30 到飯店接。',[]],
-  ['18:30','食','晚餐與表演','','不想看秀的話，這一格可以換成賓河邊的餐廳。',[],['show','river','michelin'],'khantoke'],
+  ['10:45','歇','SPA 或體驗課','','吃完早餐走路過去。Fah Lanna Spa 的尼曼店在 15 巷，做兩小時的套裝，時段要先訂，提早 15 分鐘到，填問卷、喝藥草茶。想動手做東西，這一格可以換成料理課、泰拳或藍染；這些課大多不在尼曼，要搭車去。',[],['massage','klass'],'fahlanna'],
+  ['13:00','食','午餐','','SPA 出來走到 One Nimman 吃。',[],LUNCH,'gingerfarm'],
+  ['14:15','市','One Nimman 喝茶散步','','吃飽就在紅磚商場裡逛。到 Monsoon Tea 喝一壺森林茶，樓上是本地設計師的小店，手工皂、香氛和陶器都有。今天只逛不買，要帶回家的伴手禮留到 1/7 一起買。',['約 11:00–22:00']],
+  ['15:30','歇','回飯店辦入住、休息','','從 One Nimman 走回 Cross Vibe Decem 約 10 分鐘。14:00 以後可以進房，拿寄放的行李上樓，休息到傍晚。含接送的晚餐秀方案大約 17:30 到飯店接。',[]],
+  ['18:30','食','晚餐與表演','','想整天都留在尼曼，這一格可以換成尼曼的餐廳。',[],['show','northern','michelin','river'],'khantoke'],
   ['21:30','車','回飯店','','含接送的方案會送回飯店，自己去的話搭 Grab。',['Grab 約 100 銖']]
  ],
- notes:[['晚餐秀','元旦連假的場次容易滿，越早訂越好。訂含接送的方案時，接送地點填 Cross Vibe Chiang Mai Decem Hotel，並確認飯店在接送範圍內。'],['彈性','今天沒有要趕時間的景點。搬飯店耽擱了，就把松達寺或清邁大學拿掉一個。']]},
+ notes:[['晚餐秀','元旦連假的場次容易滿，越早訂越好。訂含接送的方案時，接送地點填 Cross Vibe Chiang Mai Decem Hotel，並確認飯店在接送範圍內。'],['美食','尼曼想多吃幾家，午餐那一格可以換：Tong Tem Toh（13 巷，北泰菜，用餐時間要排隊）、Khao Soi Nimman（7 巷，咖哩麵）。Cherng Doi 烤雞週一休，今天吃不到，排在 1/5 晚上。'],['彈性','搬飯店耽擱了，就把 SPA 訂晚一點，或改到下午入住之後再去。']]},
 
 southfun:{title:'皇家花園、水上樂園、夜間動物園',short:'花園、水上樂園、夜間動物園',range:'南郊，單程 30 分鐘',book:'包車',
  sum:'三個點都在機場西南邊，彼此只隔 10 到 15 分鐘車程，全程不用爬山。上午逛花園，下午天氣最熱時玩水，天黑後坐遊園車看動物。',
@@ -1315,7 +1315,7 @@ nimmanshop:{title:'尼曼逛街，把伴手禮買齊',short:'尼曼逛街採買'
   ['12:30','食','午餐','','',[],LUNCH,'ksnimman'],
   ['14:00','市','One Nimman','','尼曼路口的紅磚商場。這裡有 Monsoon Tea 的森林茶，樓上是本地設計師的小店，手工皂、香氛和陶器都集中在這裡。',['約 11:00–22:00']],
   ['15:30','市','Maya 百貨和超市','','過馬路就是 Maya。地下樓的 Rimping 超市買零食、果乾、咖哩麵調理包和龍眼蜜，樓上的藥妝店補青草膏和鼻通。',['同一家店當天買滿 2,000 銖可以辦退稅，帶護照']],
-  ['17:30','歇','按摩','','提著東西回飯店前先按一下，尼曼這一帶店很多。',[],['massage'],'fahlanna'],
+  ['17:30','歇','按摩','','提著東西回飯店前先按一下，尼曼這一帶店很多。',[],['massage'],'nimmanmassage'],
   ['19:30','食','晚餐','','',[],['michelin','northern','river','street'],'huenmuanjai']
  ],
  notes:[['清單','要買什麼先看下面的「必買伴手禮」，勾好再出門。'],['提袋','買多了不用硬撐。Cross Vibe Decem 離 Maya 走路 5 到 10 分鐘，先提回去放，再出來逛。']]},
@@ -1606,6 +1606,7 @@ var PHOTO_SRC={
  '皇家花園':['rajapruek','Iain Cameron','CC BY 2.0','Royal Park Rajapruek, Chiang Mai (32) (12301739553).jpg'],
  '尼曼巷子裡的小店':['nimman','กสิณธร ราชโอรส','CC BY-SA 4.0','ถนนนิมมานเหมินท์ อ.เมือง จ.เชียงใหม่ (1).jpg','尼曼路'],
  'One Nimman':['onenimman','F.Borromini','CC BY-SA 4.0','One Nimman.jpg'],
+ 'One Nimman 喝茶散步':['onenimman','F.Borromini','CC BY-SA 4.0','One Nimman.jpg'],
  'One Nimman 傍晚散步':['onenimman','F.Borromini','CC BY-SA 4.0','One Nimman.jpg','One Nimman'],
  'Maya 百貨和超市':['maya','กสิณธร ราชโอรส','CC BY-SA 4.0','เมญ่า ไลฟ์สไตล์ ชอปปิง เซ็นเตอร์ Maya Lifestyle Shopping Center Chiangmai (16).jpg','Maya 百貨'],
  '清曼寺':['chiangman','Stefan Fussan','CC BY-SA 3.0','Chiang Mai - Wat Chiang Man - 0001.jpg'],
